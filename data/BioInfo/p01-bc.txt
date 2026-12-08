@@ -1885,7 +1885,7 @@ $ find .| grep "R$" | xargs grep -in "pA Number per cell"  --color=auto 2>/dev/n
 
 
 ========================================
-|-- paper word 的问题？
+** paper word 的问题？
 ----------------------------------------
 1.
 (0)他就让把那个motif的图再改一下
@@ -2009,155 +2009,68 @@ c) suppl 实施
 
 
 
-
-
-
-
 ========================================
-提交 fastq 数据
+|-- 先看word的 图例： GKN1(T细胞没有)
 ----------------------------------------
-1.科技部备份备案号
-(1)需要
-https://ngdc.cncb.ac.cn/gsa-human/submit/hra/subHRA033950/finishedOverview
+1.main 修改意见
+(1)
+Fig1A: 去掉更小的字()
+Fig1B: ylab 字体
+Fig1F: symbol 斜体
+Fig1I: rm [text]
 
-备案号:    备份号:
-    一个备案号可以关联多个备份号，不同备份号之间请用分号隔开。
-
-
-(2)帮助
-https://ngdc.cncb.ac.cn/gsa-human/submit/hra/submit
-
-帮助文档
-	人类遗传资源组学原始数据归档库使用说明，包括元数据信息提交，元数据修改，数据文件上传和生成分享链接等过程的详细操作描述。 CHN
-	人类遗传资源信息备案流程。 CHN
-	国家基因组科学数据中心人类遗传资源数据共享政策。 LINK
+(2)
+Fig2A: xlabel change to: Average DPAU of each gene
+Fig2B: ylab ch to: FoldChange of gene expression
+	xlab to: Delta of DPAU(48h vs 0h)
+Fig2E: 虚线加粗，字体太小
 
 
+(3)只保留之前的图
+名字修改了：
+/data/wangjl/scPolyA-seq2/chenxi/PBMC/ge3pA/pA_transient/test/APAth-0_DPAU.APA_event_types7.geneset.csv
+
+/data/wangjl/scPolyA-seq2/chenxi/PBMC/ge3pA/pA_transient/test/APAth-0_DPAU.APA_event_types2_facet.lineplot-nt.4faces.pdf
+
+GO: E:\research\scPolyA-seq2\GO-early-late-APA-Event\rmC10_11-LateEvent_N=365-all.tb5bawg1r
+
+pdf: E:\research\scPolyA-seq2\GO_output
 
 
-2.上传数据
-(1)入口
-https://ngdc.cncb.ac.cn/gsa-human/submit/hra/subHRA033950/finishedOverview
-点击 元数据信息 后的 更新文件 按钮。
+(4)
+Fig4M: 只有tandem的。exon switch的无法获取数据。该图是否保留？
+	不美观：文字太小
 
-(2)提示：
-（1）上传的文件的文件名和MD5码必须跟您在Run表格里填写的一致。
-（2）上传文件的文件名必须是唯一的，并且不能包含敏感信息。
-（3）.fastq文件必须压缩后上传，目前系统只接收gzip 或 bzip2格式的压缩文件。
-（4）一个提交，建议只创建1个文件夹，请不要包含太多子文件夹和复杂结构的文件目录。
-（5）文件和文件夹名中请不要包含中文、空格或其他特殊字符。建议文件和文件夹名称只包含以下字符：英文字母（A-Z或a-z），数字（0-9），下划线(_)和连接符(-)。
-（6）如果您需要上传超过 30TB 的数据，请先联系我们。联系邮箱：gsa@big.ac.cn。
-（7）数据上传后，请尽快完成元数据提交。数据文件上传后超过 90天且未提交元数据的，系统会自动删除数据。
-本步骤不是数据提交的最后一步。请点击页底的‘保存并进入下一项’按钮，进入‘概览 & 提交’页面。在‘概览 & 提交’页面，您可以浏览并检查您提交的元数据信息，检查无误后，点击‘提交’按钮，完成您的提交。
+=> We observed a total 1,218 tandem APA genes and 827 exon-switch APA genes (Table S1, S2)
 
 
-(3)使用FTP客户端软件上传文件。FTP账号跟您登录GSA-Human的账号一样。
-您可以通过客户端软件如FileZilla或者FTP命令行下载文件。
+(5)
+Fig5J-N: symbol 斜体
 
-Address: ftp://subhra.cncb.ac.cn
-Username: Same as you login the GSA-Human
-Password: Same as you login the GSA-Human
+(6)
+Fig6H xlabel: Mean to Average
+Fig6C,I: rm cluster(10,11)
 
-注意：
-	1. 登入FTP后，请进入GSA目录，创建subHRA033950文件夹，并把本次提交的数据上传到subHRA033950中。
-	2. 请不要上传与数据提交无关的数据。
-	3. 请使用二进制模式上传文件。 如果您使用FTP客户端软件，请参考软件的说明文档来设置传输模式；如果您使用FTP命令行上传文件，请在输入mput命令之前，先运行binary命令，来设置二进制传输模式。
+Fig6B vs Fig5C ?
 
-命令：
-#1 登陆server j3
-	$ ssh wangjl@gate1.picb.ac.cn
-	$ ssh j3.biomooc.com
-	$ cd /data/wangjl/scPolyA-seq2/rawData/PBMC/SUSTC-20221208-L-01-2022-12-121355/
-	$ tmux #防止链接中断
 
-每个平均15Gb。
-	$ ls -lth Sample_R*/*.fastq.gz
-	-rw-r--r--. 1 wangjl jinlab 18G Apr 16  2024 Sample_R22066887-PBMC-1-221207-48h-plate3/R22066887-PBMC-1-221207-48h-plate3_combined_R2.fastq.gz
-	-rw-r--r--. 1 wangjl jinlab 18G Apr 16  2024 Sample_R22066887-PBMC-1-221207-48h-plate3/R22066887-PBMC-1-221207-48h-plate3_combined_R1.fastq.gz
-	-rw-r--r--. 1 wangjl jinlab 16G Apr 16  2024 Sample_R22066887-PBMC-1-221207-48h-plate2/R22066887-PBMC-1-221207-48h-plate2_combined_R2.fastq.gz
-	-rw-r--r--. 1 wangjl jinlab 15G Apr 16  2024 Sample_R22066887-PBMC-1-221207-48h-plate2/R22066887-PBMC-1-221207-48h-plate2_combined_R1.fastq.gz
-	-rw-r--r--. 1 wangjl jinlab 16G Apr 16  2024 Sample_R22066887-PBMC-1-221207-48h-plate1/R22066887-PBMC-1-221207-48h-plate1_combined_R2.fastq.gz
-	-rw-r--r--. 1 wangjl jinlab 16G Apr 16  2024 Sample_R22066887-PBMC-1-221207-48h-plate1/R22066887-PBMC-1-221207-48h-plate1_combined_R1.fastq.gz
-	-rw-r--r--. 1 wangjl jinlab 15G Apr 16  2024 Sample_R22066887-PBMC-1-221207-18h-plate3/R22066887-PBMC-1-221207-18h-plate3_combined_R2.fastq.gz
-	-rw-r--r--. 1 wangjl jinlab 14G Apr 16  2024 Sample_R22066887-PBMC-1-221207-18h-plate3/R22066887-PBMC-1-221207-18h-plate3_combined_R1.fastq.gz
-	-rw-r--r--. 1 wangjl jinlab 16G Apr 16  2024 Sample_R22066887-PBMC-1-221207-18h-plate2/R22066887-PBMC-1-221207-18h-plate2_combined_R2.fastq.gz
-	-rw-r--r--. 1 wangjl jinlab 15G Apr 16  2024 Sample_R22066887-PBMC-1-221207-18h-plate2/R22066887-PBMC-1-221207-18h-plate2_combined_R1.fastq.gz
-	-rw-r--r--. 1 wangjl jinlab 17G Apr 16  2024 Sample_R22066887-PBMC-1-221207-18h-plate1/R22066887-PBMC-1-221207-18h-plate1_combined_R2.fastq.gz
-	-rw-r--r--. 1 wangjl jinlab 16G Apr 16  2024 Sample_R22066887-PBMC-1-221207-18h-plate1/R22066887-PBMC-1-221207-18h-plate1_combined_R1.fastq.gz
-	-rw-r--r--. 1 wangjl jinlab 14G Apr 16  2024 Sample_R22066887-PBMC-1-221207-0h-plate2/R22066887-PBMC-1-221207-0h-plate2_combined_R2.fastq.gz
-	-rw-r--r--. 1 wangjl jinlab 14G Apr 16  2024 Sample_R22066887-PBMC-1-221207-0h-plate2/R22066887-PBMC-1-221207-0h-plate2_combined_R1.fastq.gz
-	-rw-r--r--. 1 wangjl jinlab 15G Apr 16  2024 Sample_R22066887-PBMC-1-221207-0h-plate1/R22066887-PBMC-1-221207-0h-plate1_combined_R2.fastq.gz
-	-rw-r--r--. 1 wangjl jinlab 15G Apr 16  2024 Sample_R22066887-PBMC-1-221207-0h-plate1/R22066887-PBMC-1-221207-0h-plate1_combined_R1.fastq.gz
+(suppl)
+Fig.S7B: rm c(10,11)
+
+
+(method)
+- Calculation of weighted DPAU: 还没看
 
 
 
 
-#2 安装 lftp，可以递归上传
-	$ sudo yum install lftp
 
-#3 登陆ftp
-	$ USERNAME=xxA
-	$ PASSWORD=xxB
-	$ FTP_IP=subhra.cncb.ac.cn
-	## lftp -u $USERNAME,$PASSWORD ftp://${FTP_IP} <<EOF
-	
-	$ lftp ftp://${USERNAME}:${PASSWORD}@${FTP_IP}
 
-#4 新建文件夹
-	> # mkdir -p apaData
-	> cd GSA
-	> mkdir subHRA033950
-	> cd subHRA033950
 
-#5 确保二进制模式 (lftp 默认通常是 binary，但显式声明更安全)
-	> binary  # 失败
-		# Unknown command `binary'.
 
-	#6a [失败] 批量上传所有 .fastq.gz 文件到当前目录 (扁平化，无二级目录)
-		> lcd .
-		# glob 展开本地通配符，mput 上传到远程当前目录
-		> glob mput Sample_R*/*.fastq.gz #一直报错
 
-	#6b [失败] 批量上传 方法2：
-		# 1. 确认远程目录
-		pwd
-		# 应输出: /GSA/subHRA033950
 
-		# 2. 确认本地目录
-		lcd . # lcd /data/wangjl/scPolyA-seq2/rawData/PBMC/SUSTC-20221208-L-01-2022-12-121355
 
-		# 3. 执行上传循环 (复制整行粘贴)
-		!for f in Sample_R*/*.fastq.gz; do put "$f" "$(basename "$f")"; done  #失败
-
-#6c 方法3:
-	$ mput Sample_R*/*.fastq.gz
-	竟然可以了，14M/s; --> 理想满速下约 5 小时左右
-		2026.10.29 20:43，0h_plate1_R1 begin,
-		2026.10.29 21:42, 0h_plate1_R2 88%;
-		2026.10.29 22:00, 18h_plate1_R1 96%;
-		
-		次日中午查看：
-		261277335288 bytes transferred in 15744 seconds (15.83M/s)
-		Total 16 files transferred
-
-	或者一条一条来：没试。
-		mput Sample_R22066887-PBMC-1-221207-0h-plate1/*.fastq.gz
-		mput Sample_R22066887-PBMC-1-221207-0h-plate2/*.fastq.gz
-		mput Sample_R22066887-PBMC-1-221207-18h-plate1/*.fastq.gz
-		mput Sample_R22066887-PBMC-1-221207-18h-plate2/*.fastq.gz
-		mput Sample_R22066887-PBMC-1-221207-18h-plate3/*.fastq.gz
-		mput Sample_R22066887-PBMC-1-221207-48h-plate1/*.fastq.gz
-		mput Sample_R22066887-PBMC-1-221207-48h-plate2/*.fastq.gz
-		mput Sample_R22066887-PBMC-1-221207-48h-plate3/*.fastq.gz
-#
-
-#7. 核对
-	ls -lh
-
-	查看md5
-	cd /GSA/subHRA033950
-	quote SITE MD5 文件名.fastq.gz
-	报错: 502 Command SITE not implemented for MD5.
 
 
 
@@ -2185,86 +2098,6 @@ Alternative polyadenylation links RNA processing to iron metabolism in human ery
 
 
 
-========================================
-git 操作: change master to dev, 为推送到 github 干净master做准备
-----------------------------------------
-1.目前只有本地和gitee的master分支，先改名
-(1)本地把 master 改名为 dev
-git branch -m master dev
-(2)推送 dev 到 Gitee，并建立跟踪
-git push -u gitee dev
-(3)把 Gitee 上的默认分支改为 dev
-去 Gitee 仓库页面：管理 → 仓库设置 → 默认分支，选择 dev 并保存。这样 Gitee 首页展示的就是 dev。
-(4)删除 Gitee 上的远程 master
-确认 dev 推送成功、Gitee 默认分支已切换后，再删除远程 master：
-git push gitee --delete master
-
-
-
-2.等开发结束后再做的事（现在不用管）
-
-到时候再从 dev 整理出干净的 master，推送到 GitHub，并把 GitHub 默认分支设为那个干净分支。
-
-具体做法就是上一轮说的：从 dev 新建分支、只保留绘图代码、必要时用孤儿分支让历史也干净。
-
-(0)什么是孤儿分支（orphan branch）
-普通新建分支是从某个已有提交拉出来的，所以新分支会带着之前所有提交历史。孤儿分支是一个没有父提交的分支，它的第一个提交就是全新的“初始提交”，和原来的 dev 没有共同祖先。
-
-效果上：
-- 普通 git checkout -b master dev：master 的历史里能看到你开发期间的所有提交，只是最新提交里删掉了非绘图文件。
-
-- git checkout --orphan master
-：master 只有你新建的那一个提交，历史里看不到 dev 的任何开发记录。
-
-对“论文发表展示”这种场景，孤儿分支通常更合适，因为对外只展示绘图代码和一条干净的提交记录，不暴露开发过程。
-
-
-
-(1)做法一：从 dev 新建 master（保留历史）
-  git checkout dev
-  git checkout -b master
-
-此时 master 和 dev 内容一致、历史一致。然后在 master 上只保留绘图代码：
-
-假设你想保留的是 plot/ 目录和几个脚本，其余都删掉：
-  # 查看当前文件，确认要删什么
-  git status
-  ls
-
-  git rm -r --cached .          # 先取消所有跟踪，但不删本地文件
-  git add plot/               # 只重新加入要保留的绘图部分
-  git add README.md           # 如果有需要保留的说明文件
-  # git add plot/ README.md        # 换成你实际要保留的目录/文件
-  git commit -m "Clean master: Keep only plotting code for paper release"
-
-git rm -r --cached . 把索引清空但不删本地文件，再 git add 指定要保留的内容，提交后 master 的树里就只剩绘图部分。历史仍然包含 dev 之前的提交。
-
-
-
-(2)做法二：用孤儿分支（历史也干净）
-  git checkout --orphan master
-执行后 Git 会创建一个叫 master 的孤儿分支，并把当前 dev 的所有文件放进暂存区（相当于已 git add 全部）。接下来清空暂存区，只加你要保留的：
-
-  git rm -r --cached .
-  git add plot/ README.md
-  git commit -m "Initial public release: plotting code"
-
-这样 master 只有一个提交，没有父提交，历史完全干净。之后推送：
-  git push -u origin master
-如果远程已有 master 且历史不同，可能需要 git push -u origin master --force，但你是新推 GitHub，通常不需要。
-
-
-(3)怎么选
-- 想省事、不介意历史里能看到开发提交：选做法一。
-- 想让对外仓库只有一条干净提交、不暴露开发过程：选做法二（孤儿分支）。
-
-
-注意孤儿分支和 dev 没有共同祖先，以后想把 dev 的改动同步到 master 时，不能直接 merge，需要 cherry-pick 或手动复制文件。对“发表版只放绘图代码”这种一次性发布，这个代价通常可以接受。
-
-另外，git checkout --orphan master 如果本地已有 master 会报错，需要先确认没有同名分支，或者用别的分支名（比如 prod）再推。
-
-
-
 
 
 
@@ -2272,624 +2105,86 @@ git rm -r --cached . 把索引清空但不删本地文件，再 git add 指定�
 
 
 ========================================
-继续教育：华医网
+数据上传与书写方法参考
 ----------------------------------------
-https://cme3.91huayi.com/pages/study_info_list.aspx
+1.
+https://www.nature.com/articles/s43018-023-00691-z
 
 
-https://cme3.91huayi.com/pages/course.aspx?cid=39f06dbe-38df-4ec9-b5fb-a60ece5cf4e6
+Data availability
+The RNA-seq and scRNA-seq data that support the findings of this study have been deposited in the Genome Sequence Archive75 in the National Genomics Data Center76, China National Center for Bioinformation/Beijing Institute of Genomics, Chinese Academy of Sciences (CRA005626 and HRA001948, with processed data available in OMIX921) that are accessible at https://ngdc.cncb.ac.cn. Access of sequence data of human samples is restricted due to patient privacy and China’s human genetic resources regulations. HRA001948 can be accessed by clicking the ‘Request Data’ button and filling in the required information for approval. The public scRNA-seq data are available in GEO (GSE188711 and GSE66343) and Synapse (syn26844071), and the public RNA-seq data are available in GEO (GSE17536 and GSE17537) and TCGA (TCGA-LIHC and TCGA-LUSC). Source data are provided with this paper. All other data supporting the findings of this study are available from the corresponding authors on reasonable request.
 
-
-
-
-
+Code availability
+The custom script and exact parameters used for data processing and analysis are available in GitHub at https://github.com/snow55/SIRPAproject.
 
 
 
 
 
 ========================================
-继续教育：考试 1.[3分]儿科消化系统疾病的诊治探讨
+2026.12.8 修改意见汇总
 ----------------------------------------
-https://cme3.91huayi.com/pages/course.aspx?cid=181c5eec-942e-40ee-9409-d46f30471f7d
+1. word
+(1) page6: 做表格
+We observed a total 1,218 tandem APA genes and 827 exon-switch APA genes (Table S1, S2) (provide the tables).
 
+(2) page9: ?
+, the CytoTRACE (40) scores are significantly increased after T cell activation (Fig. 6C, S6B), indicating increased proliferating or transcriptional activation upon stimulation. The gene number expressed per cell and polyA number per cell are continuously increased along the pseudotime (Fig. 6D and S6C-D).
+
+Furthermore, the stimulated T cells have high entropy (Fig. 6I) and low polyA reads variations (Fig. 6J).
+
+(3) page11:?
+we tested three Tn5 concentrations: low (1 μL/per cell), medium (1.5 μL/per cell), and high (2.5 μL/per cell),
+
+(4)page15:?
+The logistic function had a steepness parameter of 2 and a midpoint at -log_2⁡q=5, corresponding to w=0.5. [
+=>Q: (steepness 2, midpoint 5) is arbitrary 
+
+For temporal pattern analysis, the average gDPAU of each differential APA gene was calculated at 0 h, 18 h, and 48 h, respectively.
+
+
+(5)page18
+In parallel, CytoTRACE (version 0.3.3) was used to estimate relative differentiation potential from single-cell gene expression profiles, with higher scores indicating greater inferred differentiation potential.
+
+CytoTRACE-based analysis of APA dynamics
+Cells were ordered according to their CytoTRACE (40) scores to characterize APA changes along the cellular differentiation trajectory. For each multi-polyA-site gene, gDPAU values across individual cells in the CytoTRACE-based ordering were smoothed using locally estimated scatterplot smoothing (LOESS). Missing fitted values at the boundaries were replaced with the nearest available fitted values, and genes with nearly invariant profiles were excluded. The smoothed gDPAU profiles were standardized by row-wise z-score transformation and hierarchically clustered using the Ward.D2 method to identify distinct APA dynamic patterns, while cells were retained in their original CytoTRACE-based order.
+
+
+(6)page19
+entropy vs Shannon entropy
+
+
+(7)Fig legend
+Fig6A.(volcano lacks a clear n and test description)
+Fig6C UMAP visualization of single cells colored by cytoTRACE.
+Fig6G: (#Sig Cor Genes per factor) needs a Methods description and multiple-testing correction statement.
+Fig6H entropy
+
+
+
+
+2.main fig
 (3)
-您的答题情况帮助
-1、IgA 血管炎既往又称为什么【您的答案： A、过敏性紫癜】
-
-  2、腹型过敏性紫癜并发肠套叠时，与特发性肠套叠相比，其肠套叠位置主要是【您的答案： D、小肠套叠】
-
-  3、腹型过敏性紫癜的腹痛特点不包括【您的答案： C、夜间腹痛多见】
-
-4、诊断腹型过敏性紫癜时，胃镜阳性标准中典型的表现是【您的答案： C、紫癜样斑点、孤立性出血性红斑、微隆起，病灶间可见相对正常黏膜】
-
-5、腹型过敏性紫癜并发腹膜炎时，与一般腹型过敏性紫癜相比，常出现的症状是【您的答案： A、发热】
-
-
-##
-  1、腹型过敏性紫癜并发肠套叠时，与特发性肠套叠相比，其肠套叠位置主要是【您的答案： D、小肠套叠】 ->B 回肠套叠
-2、诊断腹型过敏性紫癜时，胃镜阳性标准中典型的表现是【您的答案： C、紫癜样斑点、孤立性出血性红斑、微隆起，病灶间可见相对正常黏膜】
-  3、腹型过敏性紫癜的腹痛特点不包括【您的答案： C、夜间腹痛多见】 ->B性质多为持续性绞痛
-4、IgA 血管炎既往又称为什么【您的答案： A、过敏性紫癜】
-5、腹型过敏性紫癜并发腹膜炎时，与一般腹型过敏性紫癜相比，常出现的症状是【您的答案： A、发热】
-
-
-(6)
-您的答题情况帮助
-1、急性非静脉曲张性上消化道出血（ANVUGIB）是指哪个部位的非静脉曲张性疾病引起的出血【您的答案： B、屈氏韧带以上消化道】
-2、限制性红细胞悬液输注策略中，目标血红蛋白水平为多少g/L（新生儿除外）【您的答案： B、70-90】
-3、对于急性非静脉曲张性上消化道出血，若出血量大和（或）血流动力学不稳定，应首先使用什么进行液体复苏【您的答案： B、晶体液】
-  4、内镜检查时，溃疡基底有血凝块、血管裸露的消化性溃疡，按改良的Forrest分级，属于哪一级【您的答案： B、IIa级和IIb级】 
-   x E.Ib级和IIb级
-   x C、IIc级和III级】
-   -> A、Ia级和Ib级
-5、以下哪种情况不属于呕血或黑便需排除的情况【您的答案： E、胃溃疡出血】
-
-
-(9)
-1、胶囊内镜（CE）适用年龄是（ ）【您的答案： C、＞2岁】
-2、下列哪项是儿童小肠镜检查的适应证（ ）【您的答案： E、不明原因消化道出血】
-  3、儿童小肠镜检查前需要禁食多长时间（ ）【您的答案： C、8 小时】 -> A、12 小时
-4、儿童小肠镜的禁忌证包括（ ）【您的答案： E、以上均包括】
-5、下列关于儿童与成人小肠结构与功能特点的描述，不正确的是（ ）【您的答案： A、儿童肠壁通透性低】
-
-
-(10)
-1、下列（ ）不属于ERAT的适应证【您的答案： B、6个月以下的婴儿或体重不足8公斤患儿】
-  2、ERAT 术后支架取出的时间通常为（ ）【您的答案： A、3-4 周】 -> D、1-2 周
-3、＞3岁的儿童患急性阑尾炎的最常见表现是（ ）【您的答案： B、腹痛】
-4、我国哪位教授（ ）首次提出ERAT，并用于成人非复杂性阑尾炎的治疗【您的答案： E、刘冰熔】
-  5、儿童急性阑尾炎的发病高峰为（ ）岁【您的答案： C、7-12】 -> A、10-19
-
-
-
-========================================
-继续教育：考试 2.[3分]血液的生理学特性及功能机制
-----------------------------------------
-https://cme3.91huayi.com/pages/course.aspx?cid=39f06dbe-38df-4ec9-b5fb-a60ece5cf4e6
+A: Early (100) + late (365) = 465 ≠ 531 
 
 (4)
-1、核仁的染色质表现为细、匀、松的是（ ）【您的答案： A、原粒细胞】
-2、粒细胞发育过程中，核仁消失的是（ ）【您的答案： C、中性中幼粒细胞】
-3、早幼粒细胞的直径是（ ）μm【您的答案： B、15-25】
-  4、粒细胞发育过程中，胞质中晚期出现三种颗粒的是（ ）【您的答案： C、中性中幼粒细胞】 -> B、早幼粒细胞
-5、粒细胞发育过程中，胞质没有特殊颗粒的是（ ）【您的答案： A、原粒细胞】
-
-
-(6)
-1、机体对抗蠕虫幼体感染的主要防御细胞是（ ）【您的答案： D、嗜酸性粒细胞】
-2、白细胞执行防御功能的生理基础是（ ）【您的答案： A、白细胞所具有的变形、游走、趋化、吞噬和分泌等特性】
-3、白细胞的趋化性是指（ ）【您的答案： E、朝向某些化学物质运动的特性】
-  4、白细胞破坏或灭活入侵病原体的主要方式是（ ）【您的答案： A、吞噬作用】 -> C、形成抗体和致敏淋巴细胞
-5、在免疫应答反应过程中起核心作用的细胞是（ ）【您的答案： E、淋巴细胞】
-
-
-(8)
-1、不属于蛋白C系统的作用是（ ）【您的答案： D、激活血小板】
-2、下列哪种情况不能延缓和防止凝血（ ）【您的答案： D、血液中加入维生素K】
-  3、不属于凝血酶的作用是（ ）【您的答案： A、使纤维蛋白单体形成可溶性纤维蛋白多聚体】 -> 
-  x C、加速因子Ⅶ复合物与凝血酶原酶复合物的形成
-  x D、使可溶性纤维蛋白多聚体形成稳固的纤维蛋白多聚体
-  x B.激活因子ⅩⅢ
-  -> E、使纤维蛋白原水解成纤维蛋白单体
-4、下列凝血因子中，除哪个外均为无活性的酶原（ ）【您的答案： E、因子ⅩⅢ】
-5、内凝系统凝血因子中不包括（ ）【您的答案： E、TF】
-
-
-
-
-
-
-========================================
-继续教育：考试 3.[3分]血液肿瘤的诊治进展
-----------------------------------------
-https://cme3.91huayi.com/pages/course.aspx?cid=7c649ad7-6360-4a0c-9660-af67c63f067f
-
-
-(1)
-1、巨球蛋白血症患者临床上最常见的血细胞异常为【您的答案： A、贫血】
-  2、大部分巨球蛋白血症患者具有的特征性的检验异常为【您的答案： C、单克隆IgD升高】 -> D、单克隆IgM升高‌
-  ?3、巨球蛋白血症中与预后不良无关的因素为【您的答案： A、MYD88 L265P突变】 ->
-    -> D、血清中乳酸脱氢酶升高
-4、巨球蛋白血症常见于【您的答案： B、男性】
-5、巨球蛋白血症属于以下什么范畴的疾病【您的答案： B、属于小B细胞淋巴瘤】
-
-
-(3)
-1、高度怀疑 AL 淀粉样变性肾损伤，临床首选检查为【您的答案： B、皮下脂肪活检 + 刚果红染色】
-2、长期透析骨髓瘤患者，可评估肾脏移植的标准是【您的答案： B、MRD 持续阴性 2 年以上、身体耐受手术】
-  3、患者以轻链选择性蛋白尿为主，血清游离轻链 FLCs=620mg/L，首先考虑诊断【您的答案： A、AL 淀粉样变性】
-  -> C、骨髓瘤管型肾病‌。
-4、初诊多发性骨髓瘤患者肾脏损伤的发生率区间为【您的答案： B、20%-50%】
-5、KDIGO 1 期急性肾损伤对应的尿量标准是【您的答案： A、＜0.5 mL/(kg・h)，持续 6h】
-
-
-(7)
-  1、CART治疗淋巴瘤的主要副作用【您的答案： A、CRS】 ->
-    x  B、ICANS
-    x C、造血抑制
-    x E、感染
-    -> D、血糖升高 ??
-2、CART治疗B细胞淋巴瘤的靶点不包括【您的答案： A、BCMA】
-3、淋巴瘤自体移植BEAM常用药物不包括【您的答案： E、达雷妥尤单抗】
-4、哪个不是伯基特淋巴瘤的特点【您的答案： E、可以低强度化疗，拉长间隔时间】
-5、哪个不属于B细胞淋巴瘤的高危遗传学异常【您的答案： A、t(4;14)，】
-
-
-
-(11)
-  1、念珠菌对棘白菌素类和三唑类存在耐药，存在耐药时，推荐选用（）【您的答案： A、两性霉素B 脂质体（L-AmB）】
-  -> B、AmB 脂质制剂
-2、侵袭性念珠菌病 (IC) 是全球范围内发病率最高的侵袭性真菌病之一，病死率高达（）【您的答案： B、35%–80%】
-3、ESCMID 2019指南推荐，存在 CNS 病灶的毛霉感染患者，L-AmB的用量是（）【您的答案： D、10 mg/kg/天】
-4、对于鼻、眶、脑毛霉病出现脑部累及或播散性毛霉病累及中枢神经系统时，首选制剂是（）【您的答案： A、两性霉素B 脂质体（L-AmB）】
-  5、L-AmB 和伏立康唑在肺部侵袭性曲霉病 (IPA) 患者中的疗效如何（）【您的答案： B、伏立康唑更好】
-  -> C、两者疗效相当
-
-
-
-
-
-
-
-
-========================================
-继续教育：考试 4.[3分] 分子病理诊断新进展
-----------------------------------------
-https://cme28.91huayi.com/pages/course.aspx?cid=bf08ba4a-0ea0-496a-ace4-1f429b278e9a
-
-
-(4)
-1、胆管癌分子检测中，指导靶向治疗最具临床价值的驱动基因异常是（ ）【您的答案： B、FGFR2融合】
-2、胆道恶性肿瘤中，发生率较高的基因突变类型是（ ）【您的答案： B、KRAS突变】
-3、胆管癌分子病理检测的首选标本类型是（ ）【您的答案： C、福尔马林固定石蜡包埋（FFPE）肿瘤组织】
-  4、胆管癌分子检测中，循环肿瘤DNA（ctDNA）检测的优势不包括（ ）【您的答案： D、结果不受标本保存条件影响】
-  -> E、诊断灵敏度高于组织活检
-5、胆道恶性肿瘤中最常见的组织学类型是（ ）【您的答案： B、腺癌】
-
+M: M panel is not clear
 
 (5)
-3、以下哪个选项不是TCGA分子分型（ ）
- A、EBV感染型（EBV）
- B、微卫星高度不稳定型（MSI）
- C、基因组稳定型（GS）
- D、染色体不稳定型（CIN）
- E、间质样型（MSS/EMT型）
-
-这道题的正确答案是 ‌E、间质样型（MSS/EMT型）‌。
-
-判定依据
-  TCGA在胃癌的经典分子分型体系中，明确将胃癌划分为4个标准亚型，分别是：
-
-  EBV感染型（EBV）
-  微卫星高度不稳定型（MSI）
-  基因组稳定型（GS）
-  染色体不稳定型（CIN）
-
-这四类是TCGA官方通过多组学分析确认的标准分型，A、B、C、D四个选项均属于该体系内的标准亚型。
-
-错误选项解析
-E选项的间质样型（MSS/EMT型）并非TCGA官方定义的分子分型，它是后续部分胆管癌、其他消化道肿瘤的独立研究中，基于转录组特征额外划分的亚型，不属于TCGA经典的分子分型范畴。
-
-
+D: 105 shifting + 1,077 ns = 1,182 ≠ 1,218 
+G: 182 + 601 = 783 ≠ 827
 
 (6)
-1、以下哪种基因融合是尤文肉瘤最特征性的分子改变（ ）【您的答案： B、EWSR1-FLI1】
-2、以下哪种技术是检测基因重排的一线筛查金标准（ ）【您的答案： C、荧光原位杂交（FISH）】
-  3、NTRK融合肉瘤对哪种靶向药物高度敏感（ ）【您的答案： E、拉罗替尼?】
-  x ->  A、克唑替尼
-  x ->  C、瑞戈非尼
-  -> D、他泽司他
-4、高分化/去分化脂肪肉瘤最典型的分子特征是（ ）【您的答案： B、12q13-15区段（MDM2/CDK4）扩增】
-5、滑膜肉瘤中EZH2抑制剂的作用机制是（ ）【您的答案： A、合成致死效应】
+D: Replace this panel??
 
-• D、他泽司他 (Tazemetostat): An EZH2 inhibitor approved for epithelioid sarcoma (which typically has INI1/SMARCB1 loss), not NTRK-fusion sarcoma.
 
--> 继续教育里很多错误答案。
+3.Suppl
+NO.
 
 
 
-(10)
-1、胃型腺癌的预后特征描述正确的是【您的答案： C、生存率低于普通型】
-2、诊断胃型原位腺癌(gAIS)的关键形态学特征是【您的答案： B、核增大轮廓不规则】
-3、胃型腺癌前驱病变不包括【您的答案： D、HPV相关性原位癌】
-4、胃型腺癌区别于普通型腺癌的核心病理特征是【您的答案： D、胃幽门腺分化】
-  5、鉴别胃型腺癌与子宫内膜胃肠型腺癌的关键依据是【您的答案： C、STK11突变】
-  x -> D、HIK1083表达
-  -> A、肿瘤发生部位
 
 
-
-
-
-
-
-
-========================================
-继续教育：考试 5.[3分] 儿童急性白血病的诊治进展
-----------------------------------------
-https://cme28.91huayi.com/pages/course.aspx?cid=339fa7f8-0861-4eb9-8a07-93dc77c267b4
-
-(1)
-1、影响新生儿白血病预后的最关键因素之一是
- A、性别（男性更差）
- B、发病时体重（<2500g）
- C、KMT2A重排状态
- D、是否合并唐氏综合征
- E、初诊时白细胞计数高低
-
-答案：**C、KMT2A 重排状态**
-解析：
-新生儿白血病（婴儿白血病）最核心的预后影响因素就是**KMT2A（MLL）基因重排**，KMT2A 重排阳性者预后差，是关键分层指标。
-
-
-
-
-(2)
-1、影响新生儿白血病预后的最关键因素之一是【您的答案： C、KMT2A重排状态】
-2、新生儿白血病最常见的染色体/基因异常是【您的答案： C、KMT2A（MLL）基因重排】
-  3、新生儿白血病最常见的免疫表型是【您的答案： B、急性B淋巴细胞白血病（B-ALL）】
-  -> C、急性髓系白血病（AML）
-4、新生儿白血病的化疗疗效与年长儿相比，总体特点是【您的答案： D、完全缓解率较低，且早期死亡率高】
-5、下列哪项与新生儿白血病相对较好的预后相关？【您的答案： E、染色体核型为t(8;21)】
-
-
-
-(9)
-  1、新诊断儿童急性淋巴细胞白血病（ALL）患者的5年总体生存率（OS）是多少（）【您的答案： C、80%】
-  -> D、90%
-2、儿童急性白血病治疗中，哪一种治疗方式被认为已经达到传统化疗的极限（）【您的答案： A、化学治疗】
-3、儿童急性淋巴细胞白血病（ALL）治疗的最新前线治疗方案XVI的5年总体生存率（OS）与方案XV相比有何变化（）【您的答案： E、无明显改善】
-4、儿童急性白血病治疗的五种常见方式中，哪一种最近几年越来越受到临床关注（）【您的答案： E、免疫治疗】
-  5、CCLG-2018B-ALL补充方案免疫治疗药物（）【您的答案： B、贝林妥欧】
-  错误答案:
-  -> A、ADC类药
-
-
-
-
-(10) 案例
-2.关于该患儿的诊断与危险分层，下列说法正确的是？
-  A 属于急性早幼粒细胞白血病，首选全反式维甲酸+砷剂治疗
-  B AML伴FLT3-ITD突变，预后不良，属高危类型，单纯化疗复发风险高，有异基因造血干细胞移植指征
-  C FLT3-ITD突变属于预后良好标志，化疗后无需移植
-  D 该患儿移植前MRD阳性不影响移植后复发风险
-  E 流式免疫分型符合急性淋巴细胞白血病，应按ALL方案化疗
-
-答案：**B**
-解析：
-- A 错：PML-RARA 阴性，排除 APL（急性早幼粒细胞白血病）
-- B 对：FLT3-ITD 是 AML 高危突变，单纯化疗复发率高，符合异基因造血干细胞移植指征
-- C 错：FLT3-ITD 是**不良预后**，不是良好标志
-- D 错：移植前 MRD 阳性是移植后复发独立高危因素
-- E 错：流式 MPO 阳性，是 AML，不是 ALL
-
-
-
-========================================
-继续教育：考试 6.[3分] 儿童原发性免疫缺陷病：从基础到临床实践
-----------------------------------------
-https://cme28.91huayi.com/pages/course.aspx?cid=6b36d94b-6a4e-4926-81e8-8723cb167e1c
-
-(6).
-1、先天性角化不良最常见的突变基因是（ ）【您的答案： D、DKC1基因】
-2、范可尼贫血最常见的突变基因是（ ）【您的答案： C、FANCA基因】
-3、Shwachman-Diamond综合征的临床表现，除外（ ）【您的答案： E、消化道出血】
-	4、Shwachman-Diamond综合征特异的实验室检查是（ ）【您的答案： A、二代基因测序】
-	-> D、胰酶检测
-5、范可尼贫血具有的躯体畸形，除外（ ）【您的答案： E、斗鸡眼】
-
-
-(8)
-1、先天中性粒细胞减少症最常见基因是（ ）【您的答案： A、ELANE】
-2、先天性中性粒细胞缺乏是指外周血中性粒细胞数目（ ）【您的答案： A、＜0.2×10^9/L】
-3、根治先天中性粒细胞缺乏的手段是（ ）【您的答案： B、HSCT】
-	4、骨髓原始粒细胞发育分化为成熟中性粒细胞所需时间为（ ）【您的答案： D、7～10 天】
-	->C、7～14 天
-5、新生儿同族免疫中性粒细胞减少症的病因是（ ）【您的答案： A、遗传于父亲中性粒细胞特异性抗原】
-
-
-
-
-
-
-========================================
-继续教育：考试 7.[3分] 全链条构建实验室生物安全保障体系
-----------------------------------------
-https://cme28.91huayi.com/pages/course.aspx?cid=3562406e-0ebf-4447-b8fc-f993ee9ec6ac
-
-
-(2)
-1、风险评估全流程（五步闭环）最后一步是【您的答案： E、风险复审与持续改进】
-2、作为气溶胶吸入致死感染典型案例的是【您的答案： C、美国加州脑膜炎奈瑟菌致死事件】
-3、风险矩阵分级中，“高可能性 + 高严重性”对应的等级是【您的答案： D、极高风险】
-	4、关于“危害（Hazard）”与“风险（Risk）”，下列说法正确的是【您的答案： D、风险 = 严重性 ÷ 可能性】
-	-> C、危害是风险的前提，无危害则无风险‌ 
-5、生物安全文化建设，其核心目标是【您的答案： C、安全理念内化于心、操作成为自觉行为】
-
-
-(5)
-1、典型的实验室平面模式不包括【您的答案： E、设风淋室】
-	2、BSL-2实验室推荐使用的是【您的答案： E、气密门】
-	-> B、平开门
-3、高效过滤器应安装在【您的答案： A、送风口末端和排风口前端】
-4、以下生物安全实验室设施设备中哪一个是不需要的【您的答案： C、风淋室】
-5、实验室气流均匀性要求送排风口布置不应【您的答案： E、随意设置】
-
-
-
-
-
-
-
-
-
-========================================
-继续教育：考试 8.[3分] 人工智能与药学数据实践技能培训
-----------------------------------------
-https://cme28.91huayi.com/pages/course.aspx?cid=af3680bb-565f-469c-a187-1adaf1f7662c
-
-(2)
-1、在中医药数据集建设中，以下哪项不是面临的主要挑战【您的答案： D、数据量过小】
-2、中医药科研数据集与传统文献相比，以下哪项不是其优势【您的答案： C、只能单次使用】
-3、在中医药真实世界研究中，以下哪项技术不属于机器学习与数学模型方法【您的答案： D、随机对照试验】
-4、在中医药科研数据集的构建过程中，数据清洗不包括以下哪一项【您的答案： D、数据标准化】
-	5、在中医药真实世界研究中，以下哪项是用于证候变化规律研究的主要数据来源【您的答案： B、医院信息系统（HIS）】
-	-> A、电子病历（EMR）
-
-
-(4)
-1、AI辅助论文/科研成果撰写时，AI工具主要用于起草、润色、逻辑审核和翻译，但不建议用于正文部分的哪个部分？【您的答案： B、数据预处理与科研图表绘制】
-	2、“科研项目管理的职责分工”中，负责“项目统筹，项目负责人”的是哪一顶思考帽？【您的答案： E、蓝帽子】
-	-> A、白帽子
-3、用于构建乳腺癌肿瘤手术重建效果评估体系的研究设计是什么？【您的答案： B、多中心、前瞻性、队列研究】
-4、在AI辅助检索与分析工具中，主要采用RAG技术或通用AI技术+知识库/联网检索，并提供在线实时翻译、AI总结、知识图谱等功能的工具属于？【您的答案： B、AI情报检索工具】
-5、制作科研技术路线图时，常通过 KIMI 生成 mermaid 代码，再配合哪款工具完成绘制【您的答案： B、drawio】
-
-
-5、制作科研技术路线图时，常通过 KIMI 生成 mermaid 代码，再配合哪款工具完成绘制
- A、SPSSpro
- B、drawio
- C、爱校对
- D、微生信
- E、WPS
-B:
-	为什么是 drawio
-	‌支持粘贴 mermaid 代码‌：自动转成可拖拽编辑的图形
-	‌免费免注册‌：网页打开即用，导出 PNG/PDF/SVG
-	‌适合科研路线图‌：流程图、框图类型齐全，排版规范
-#
-
-
-3.用于构建乳腺癌肿瘤手术重建效果评估体系的研究设计是什么？
- A、回顾性队列研究
- B、多中心、前瞻性、队列研究
- C、随机对照试验
- D、横断面研究
- E、病例对照研究
-
-
-
-
-
-(6)
-4、在特征工程的嵌入法中，以下哪项是典型代表方法？
- A、单因素相关性分析
- B、随机森林特征重要性筛选
- C、K-Means聚类
- D、主成分分析（PCA）
- E、Apriori关联规则
-
-选 B、随机森林特征重要性筛选‌。它把特征选择嵌在模型训练里，边训练边评估特征贡献，是嵌入法的典型代表。
-
-📌 为什么是嵌入法
-	‌嵌入法定义‌：特征选择与模型训练同步进行，不单独成步
-	‌随机森林‌：靠节点分裂降低不纯度，天然输出特征重要性
-	‌同类代表‌：‌Lasso回归‌（L1正则化把系数压到0）、梯度提升树
-⚠️ 其余选项各属哪类
-	‌A 单因素相关性分析‌：属‌过滤法‌，先筛后建模
-	‌C K-Means聚类‌：属‌无监督聚类‌，不是特征选择
-	‌D 主成分分析（PCA）‌：属‌降维/特征转换‌，生成新特征而非筛选
-	‌E Apriori关联规则‌：属‌关联规则挖掘‌，找共现组合
-💡 一句话记法
-过滤法是"先挑特征再建模"，包裹法是"用模型挑特征"，嵌入法是"建模过程中顺手挑特征"。随机森林属于第三种。
-
-
-
-
-(7)
-1、关于AI Agent在药学领域的应用前景，以下描述正确的是？【您的答案： B、AI Agent可以自主完成文献调研、靶点分析、分子设计等多步骤药物研发任务 】
-2、在药学大模型训练过程中，指令微调（SFT）的核心作用是什么？【您的答案： B、通过"指令-输入-输出"形式的标注数据，使模型理解并执行药学任务 】
-3、关于LoRA（低秩适配）技术，以下说法错误的是？【您的答案： D、 LoRA需要更新预训练模型的全部参数才能达到理想效果 】
-4、“药学数据具有多模态、高专业性和长尾效应三大特点”中，“长尾效应”主要指的是什么？【您的答案： C、常见病数据丰富，罕见病数据稀缺】
-	5、“药学大模型的核心逻辑框架”包含以下哪四个层次？【您的答案： A、数据层、算法层、计算层、应用层】
-	X -> B、数据层、模型层、评估层、应用层
-	-> C、数据层、算法层、评估层、应用层
-
-
-(8)
-5、数据采集工具Webspoon是基于哪个开源项目的图形化ETL工具？
- A、kettle
- B、Apache Airflow
- C、Talend
- D、Informatica
- E、DataStage
-选 A、Kettle‌。WebSpoon 就是 Kettle（Pentaho Data Integration）的 Web 版图形化设计器，界面和操作与桌面版 Spoon 一致。
-
-📌 两者关系
-	‌同源‌：WebSpoon 基于 Kettle 核心引擎改造，把 Spoon 客户端搬进浏览器
-	‌非官方‌：由社区驱动维护，不是 Pentaho 官方产品
-	‌定位‌：适合开发与测试环境的图形化设计，生产调度仍建议用命令行或调度平台
-⚠️ 其余选项定位
-	‌B Apache Airflow‌：工作流调度编排平台，非图形化 ETL 设计器
-	‌C Talend‌：独立商业 ETL 套件，与 WebSpoon 无渊源
-	‌D Informatica‌：商业数据集成平台，闭源产品
-	‌E DataStage‌：IBM 商业 ETL 工具，闭源产品
-💡 一句话记法
-WebSpoon = Kettle 的浏览器版，底层还是那套 PDI 引擎，只是把画布从桌面搬到了网页。
-
-
-
-
-
-(9)
-1、在不平衡数据集(如本研究中DM阳性率仅11.27%)的评估中，以下哪个指标最适合作为主要评估标准？
- A、准确率(Accuracy)
- B、AUC(ROC曲线下面积)
- C、精确率(Precision)
- D、F1分数
- E、 特异度(Specificity)
-‌选 B、AUC‌。阳性率仅 11.27% 时，AUC 衡量的是模型对正负样本的‌整体排序能力‌，不受阈值和类别比例影响，最适合作为主要评估标准。
-
-📌 这个场景下为什么更看重 AUC
-	‌阈值无关‌：综合所有切点表现，不依赖某个固定判定线
-	‌类别比例稳健‌：正例再少，AUC 仍能反映区分能力
-	‌基线清晰‌：随机猜测恒为 ‌0.5‌，便于判断模型是否真有技能
-
-
-4、在阈值优化过程中，Youden指数(约登指数)的计算公式是：
- A、 敏感度×特异度
- B、(敏感度+特异度)/2
- C、敏感度+特异度
- D、敏感度+特异度-1
- E、2×(敏感度×特异度)/(敏感度+特异度)
-选 D、敏感度+特异度-1‌。约登指数（Youden's J）就是灵敏度与特异度之和再减 1，用来找让两者平衡最优的阈值。
-
-📌 公式与含义
-	‌公式‌：J = 敏感度 + 特异度 − 1
-	‌等价写法‌：J = TPR − FPR，即真阳性率减假阳性率
-	‌取值范围‌：0 到 1，越大说明区分能力越强
-
-5、本研究中，5折交叉验证采用的分层方式是为了应对什么问题？
- A、数据量过大
- B、类别不平衡
- C、特征过多
- D、计算资源不足
- E、模型过拟合
-
-选 B、类别不平衡‌。分层 5 折就是让每一折的正负样本比例都跟整体一致，避免某一折里阳性样本太少甚至没有。
-
-📌 分层是为了什么
-	‌保持比例‌：整体阳性率 11.27%，每折也大致维持这个比例
-	‌避免空折‌：普通随机划分可能某折阳性极少，评估结果失真
-	‌评估更公平‌：每轮训练和验证都能接触到有代表性的阳性样本
-
-
-
-
-(10)
-1、科研经费管理中发票识别最适合【您的答案： A、飞书多维表格+KIMI】
-2、外文文献检索与知识图谱分析推荐使用【您的答案： A、bohrium玻尔】
-3、AI检索工具与传统检索的主要区别是【您的答案： B、使用关键词或句子作为提示词】
-4、中华医学会对AI生成内容的规范要求【您的答案： C、要求标注GANAI工具信息】
-	5、论文参考文献格式自动整理推荐【您的答案： B、智谱清言+Python】
-	X -> D、aminer + RPA
-	X -> E、ConnectedPapers+Excel
-	-> A、CNKI截图+KIMI
- 
-
-还有2个:
-https://cme28.91huayi.com/pages/study_info_list.aspx
-
-
-
-========================================
-继续教育：考试 9.[3分] 睡眠障碍诊疗管理新进展
-----------------------------------------
-https://cme28.91huayi.com/pages/course.aspx?cid=446f0ce3-698b-4ec9-b80c-db69d6fb0114
-
-
-(2).两个题目后才能听:45'
-1.根据2025版成人OSA诊治指南，关于OSA严重程度评估的建议，以下描述正确的是（）
-A.废除AHI，以低氧负荷（HB）作为OSA严重程度分级的主要依据
-B.仅依据AHI进行严重程度分级，其他指标不纳入评估
-* C.主要依据AHI进行严重程度分级，同时使用夜间最低脉搏氧饱和度作为辅助依据
-D.主要依据SBII进行严重程度分级，AHI仅作为参考
-E.以T90替代AHI作为严重程度分级的主要指标
-
-2.以下关于OSA评估指标的表述，正确的是（）
-A.2025版指南以HB和SBII取代AHI，作为OSA严重程度的主要分级指标
-B.指南首次系统引入HB与SBII等新兴指标，仅用于评估患者夜间呼吸暂停事件的发生频率
-* C.2025版指南在肯定AHI作为主要分级指标的同时，首次系统引入HB与SBII等新兴指标，用于评估患者夜间低氧累积效应与呼吸事件对生理系统的综合影响
-D.HB与SBII等新兴指标与AHI的评估维度完全一致，二者可以相互替代
-E.2025版指南明确指出AHI已无临床价值，建议临床中优先使用HB和SBII
-
-
-
-
-(3)
-阻塞性睡眠呼吸暂停药物治疗新进展
-
-1.根据2025年成人阻塞性睡眠呼吸暂停诊治指南，合并肥胖的中‑重度OSA患者，若经规范体重管理（饮食控制和运动）后体重仍未明显控制，可考虑使用以下哪类药物进行治疗（）
-A.GLP-1单受体激动剂
-	B.GIP和GLP-1双受体激动剂
-C.SGLT-2抑制剂
-D.中枢兴奋类药物
-E.苯丙醇胺类食欲抑制剂
-
-2.2025年《成人阻塞性睡眠呼吸暂停诊治指南》对于肥胖作为OSA可治疗特征的推荐，证据等级为（）
-A.推荐级别为III类，证据等级为C级，属于弱推荐
-B.2B类证据（可考虑结合OSA的潜在可治疗特征（如肥胖）进行患者个体化评估）
-C.该指南尚未将肥胖列为OSA的可治疗特征
-	D.1A类证据，属于最高级别强推荐
-E.仅作为专家共识，无循证分级
-
-
-
-(3)
-1、根据2025年成人阻塞性睡眠呼吸暂停诊治指南，合并肥胖的中‑重度OSA患者，若经规范体重管理（饮食控制和运动）后体重仍未明显控制，可考虑使用以下哪类药物进行治疗（）【您的答案： B、GIP和GLP-1双受体激动剂】
-	2、根据2025年《成人阻塞性睡眠呼吸暂停诊治指南》，OSA的表型（Phenotype）定义是什么（）【您的答案： B、与疾病发病机制直接相关且可通过针对性治疗改善的生物学特征】
-	-> C、患者可观察、可测量的临床特征集合
-3、2025年《成人阻塞性睡眠呼吸暂停诊治指南》对于肥胖作为OSA可治疗特征的推荐，证据等级为（）【您的答案： B、2B类证据（可考虑结合OSA的潜在可治疗特征（如肥胖）进行患者个体化评估）】
-4、以下哪项属于OSA导致肥胖加重的机制（）【您的答案： C、间歇性低氧和睡眠碎片化增强交感神经活性引起氧化应激和炎症反应】
-5、以下哪项属于OSA的潜在可治疗特征（）【您的答案： C、日间功能障碍（如EDS）、其他睡眠障碍（如失眠）、肥胖等】
-
-
-
-
-
-(13)
-您的答题情况帮助
-	1、日间过度思睡的非药物治疗除外（ ）【您的答案： B、失眠所致日间过度思睡采用经颅磁刺激】
-	-> E、傍晚和夜间早期光疗可作为昼夜节律延迟患者的一种手段
-2、关于慢性失眠以下说法不正确的是（ ）【您的答案： A、老年人的睡眠质量与抑郁和焦虑均呈负相关关系】
-3、关于OSAHS以下说法不正确的是（ ）【您的答案： D、老年睡眠呼吸障碍与衰弱呈负相关】
-4、以下符合REM的生理特征的是（ ）【您的答案： D、眼球快速转动】
-5、老年OSAHS相关合并症不包括（ ）【您的答案： A、多发性硬化】
-
-
-
-(14)
-
-阻塞性睡眠呼吸暂停合并肥胖患者治疗新策略
-1.根据2025年OSA诊治指南，对于OSA合并肥胖患者，启动GIP/GLP‑1双受体激动剂治疗的合适时机是？
-A.所有BMI≥27 kg/m²的OSA患者
-*B.经规范饮食控制和运动干预后仍未明显控制的中‑重度OSA合并肥胖患者
-C.合并任何一项心血管疾病即可启动
-D.无需生活方式干预，确诊即可用药
-
-
-
-
-
-
-
-
-
-========================================
-继续教育公需课: 
-----------------------------------------
-https://yuancheng.henanyixue.com/#/remoteProject/studyInterface/mtmk95091
-
-1.内容
-大视频: 13个 (一小时以上，有考试)
-小视频: 30-13=17个 (10-20分钟，没考试)
-
-
-
-2.进度
-视频: 9ing
-考试: done5;
 
 
 
@@ -2905,6 +2200,34 @@ https://yuancheng.henanyixue.com/#/remoteProject/studyInterface/mtmk95091
 
 ========================================
 ----------------------------------------
+
+
+
+
+========================================
+----------------------------------------
+
+
+
+
+
+
+========================================
+----------------------------------------
+
+
+
+
+========================================
+----------------------------------------
+
+
+
+
+========================================
+----------------------------------------
+
+
 
 
 

@@ -3,12 +3,65 @@
 
 
 ========================================
+anki 怎么用？
 ----------------------------------------
+Anki 的核心流程就四步：‌装软件 → 建牌组 → 加卡片 → 按算法复习‌，电脑端免费，手机端同步复习。
+
+1.安装与账号
+‌电脑端‌：官网下载，Win/Mac/Linux 全免费。
+‌安卓端‌：用免费的 ‌AnkiDroid‌。
+‌iOS 端‌：官方 ‌AnkiMobile‌ 需付费购买。
+‌账号‌：注册 ‌AnkiWeb‌，多设备同步进度。
+
+
+2.建牌组与加卡片
+‌建牌组‌：点 ‌Create Deck‌，输入名称如「考研英语」。
+‌加卡片‌：点顶部 ‌Add‌，‌Front‌ 填问题、‌Back‌ 填答案。
+‌支持媒体‌：正反面都能插图片、音频。
+‌批量导入‌：UTF-8 的 TXT/CSV 可一次导入，字段用逗号或分号分隔。
+
+
+3.复习与自评
+‌翻面自评‌：回想后翻面，按 ‌1 重来 / 2 困难 / 3 良好 / 4 简单‌。
+	如果想看上一个单词，按 ‌Ctrl + Z‌（Mac 是 ‌Cmd + Z‌）就能撤销刚才的评分，卡片会退回正面重新显示。
+	不能看上上一个单词。所以，默念一遍再按空格翻页。
+‌自动排期‌：软件按你的评分安排下次出现时间。
+‌快捷键‌：复习时直接按数字键 1–4，效率更高。
+
+
+
+4.学习计划调整
+‌设上限‌：点牌组旁齿轮进 ‌选项‌，改‌每日新卡上限‌和‌复习上限‌。
+‌FSRS 算法‌：新版内置，默认留存率 ‌0.9‌；学满 1000 张后点 ‌Compute‌ 算最佳权重。
+
+
+
+5.用代码批量造卡
+‌思路‌：把数据写成 CSV，一行一张卡，再导入。
+‌Python 示例‌：for k,v in d.items(): print(f"{k},{v}") 输出到 cards.csv。
+‌R 示例‌：write.csv(df, "cards.csv", row.names = FALSE, fileEncoding = "UTF-8")。
+‌Vue3 场景‌：把组件 API 名和用途做成问答对，导出 CSV 导入。
+‌注意‌：文件必须存成 ‌UTF-8‌，否则中文会乱码。
+
 
 
 
 ========================================
+|-- 下载词库，比如：16天记住7000考研词汇
 ----------------------------------------
+https://ankiweb.net/shared/info/1949442784
+
+更新版：添加语音+单词解释
+https://ankiweb.net/shared/info/1114224045
+
+After the file is downloaded, double-click on it to open it in the desktop program.
+
+At this time, it is not possible to add shared decks directly to your AnkiWeb account - they need to be added from the desktop then synchronized to AnkiWeb.
+
+
+
+
+
 
 
 
