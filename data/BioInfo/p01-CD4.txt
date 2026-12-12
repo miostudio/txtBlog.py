@@ -2164,18 +2164,19 @@ Fig6H entropy
 
 
 2.main fig
-(3)
+(3) OK 共有才能avg
 A: Early (100) + late (365) = 465 ≠ 531 
 
-(4)
+(4) OK
 M: M panel is not clear
 
-(5)
+(5)只看2个时间点
 D: 105 shifting + 1,077 ns = 1,182 ≠ 1,218 
 G: 182 + 601 = 783 ≠ 827
 
-(6)
+(6) how?
 D: Replace this panel??
+
 
 
 3.Suppl
