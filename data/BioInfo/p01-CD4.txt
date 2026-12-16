@@ -2200,7 +2200,36 @@ NO.
 
 
 ========================================
+|-- 继续 微调 Fig 2026.12.15
 ----------------------------------------
+1.基因名字斜体？
+	Fig1F
+	Fig5JLMN
+
+0.等比例缩放
+	Fig4BCNO
+
+2.Fig3E-H
+- 去掉APA position 看不清
+- 添加track 注释文字: pA site:
+
+3.
+Fig1D: 抗体怎么标记？
+Fig1I: rm [and text]
+
+Fig2F: Cell cluster 0-9 没有引入过，附图至少要有。
+
+Fig6C y刻度值字体异常: 小图先修改为arial再合并为大pdf。
+
+
+4.FigS3 左侧RNA -> cluster, use 0-9, rm c(10,11)
+
+
+5.没用上的图
+Fig.S6CD 正文没提;
+
+
+
 
 
 

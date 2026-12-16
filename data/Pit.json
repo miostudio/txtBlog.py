@@ -8,6 +8,20 @@
 
 			["我写的科幻", "Pit002-SciFi", "txt"]
 		]
+	},
+	{
+		"title":"NGS",
+		"data":
+		[
+			["非技术问题", "NGS_non_tech", "txt" ]
+		]
+	},
+	{
+		"title":"育儿",
+		"data":
+		[
+			["老大问题", "child_01", "txt" ]
+		]
 	}
 
 ]

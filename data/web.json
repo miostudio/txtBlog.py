@@ -18,12 +18,13 @@
 			["js入门", "js-basic", "txt"],
 			["js高级", "js-adv", "txt" ],
 			["js实例", "js-example", "txt"],
+			["js加密", "js-encrypt", "txt"],
 			["ES6", "ES6", "txt"]
 		]
 	},
 	
 	{
-		"title":"js笔记",
+		"title":"js框架",
 		"data":
 		[
 			["Vue.js火速上手", "VueJS", "txt" ],
