@@ -1,0 +1,336 @@
+git, github
+
+
+========================================
+git 与 github 
+----------------------------------------
+
+
+========================================
+|-- 如何在一个 win7 上允许多个github账号push
+----------------------------------------
+1. 假设第一个github账号已经配备好
+都使用了默认位置。
+
+
+
+
+2. 开始配置第二个
+
+不能使用已经用过的ssh key，否则报错。
+
+(1)生成 ssh key
+$ ssh-keygen -t rsa -C "MioStudio@163.com" 
+Generating public/private rsa key pair.
+Enter file in which to save the key (/c/Users/Administrator/.ssh/id_rsa): /c/Users/Administrator/.ssh/mio_id_rsa
+
+文件名要新建一个，使用绝对地址，防止被覆盖。
+另两个是密码，直接 enter 跳过设置。
+
+Your identification has been saved in /c/Users/Administrator/.ssh/mio_id_rsa.
+Your public key has been saved in /c/Users/Administrator/.ssh/mio_id_rsa.pub.
+
+
+(2) cat ~/.ssh/mio_id_rsa.pub 的内容添加到账号 github B的公钥中。
+
+(3) 配置文件
+第一个的host设置为默认值 github.com，第二个是人工指定的，比如 mio。
+
+$ vim ~/.ssh/config
+# github 1: dawneve
+Host github.com
+    HostName github.com
+    PreferredAuthentications publickey
+    IdentityFile ~/.ssh/id_rsa
+
+# github 2: miostudio
+Host mio
+    HostName github.com
+    PreferredAuthentications publickey
+    IdentityFile ~/.ssh/mio_id_rsa
+
+ESC+:wq保存退出.
+
+(4) 测试
+注意： @符号后是设置的 host。
+
+$ ssh -T git@github.com
+Hi DawnEve! You've successfully authenticated, but GitHub does not provide shell access.
+
+$ ssh -T git@mio
+Hi miostudio! You've successfully authenticated, but GitHub does not provide shell access.
+
+
+(5) 把代码 push 到github仓库：必须调整 git remote 的url了。
+旧的地址:
+$ git remote -v
+origin  git@github.com:miostudio/txtBlog.py.git (fetch)
+origin  git@github.com:miostudio/txtBlog.py.git (push)
+
+
+测试通的新地址:
+$ ssh -T git@mio
+Hi miostudio! You've successfully authenticated, but GitHub does not provide shell access.
+
+修改新地址:
+$ git remote set-url origin git@mio:miostudio/txtBlog.py.git 
+
+查询新地址
+$ git remote -v
+origin  git@mio:miostudio/txtBlog.py.git (fetch)
+origin  git@mio:miostudio/txtBlog.py.git (push)
+
+推送代码
+$ git push origin master
+
+
+
+
+========================================
+|-- github账号提交人和账号名字不一致
+----------------------------------------
+1. 主要是设置git邮箱时，选择了全局设置
+
+$ git config user.email
+jimmyMall@live.com  #github识别就是按照这个邮箱。
+
+
+或者 git log 第二行 Author 也有邮箱。
+$ git log -n 2
+commit a37bf38da3c752c94ec2639b83b92a5526378dc9 (HEAD -> master, origin/master, origin/HEAD)
+Author: jimmymall Note <jimmyMall@live.com>
+Date:   Fri Feb 4 23:35:59 2022 +0800
+
+    nb0.1.2-1 学习 RC(R5), future
+
+
+
+
+2. 修改本地git的邮箱，要和github账号使用的邮箱一致。
+
+设置有户名和邮箱 （这个错误！不要用 --global）
+git config --global user.name "jimmy" //给自己起个用户名
+git config --global user.email  "JimmyMall@live.com" //填写自己的邮箱
+
+
+正确的是不要使用全局设置选项
+git config user.name "ms" //给自己起个用户名
+git config user.email "miostudio@163.com" //填写自己的邮箱
+
+
+再查询
+$ git config user.email
+miostudio@163.com
+
+
+
+3. 重新commit, push 的就是和github用户名一致了。
+
+
+
+
+
+
+
+========================================
+合并失败: CONFLICT (content): Merge conflict in changeLog.txt
+----------------------------------------
+我在NB电脑上修改了，但是另一个电脑H也修改并提交到远程了。
+我在本地 git pull gitee master 报合并冲突:
+
+Auto-merging changeLog.txt
+CONFLICT (content): Merge conflict in changeLog.txt
+Automatic merge failed; fix conflicts and then commit the result.
+
+
+1.原因:
+changeLog.txt 发生了内容冲突，需要你手动编辑解决。这是 git pull 合并时两边修改了同一区域导致的，Git 无法自动决定保留哪一方。
+
+
+2.解决步骤
+(1)打开 changeLog.txt，找到冲突标记：
+
+	<<<<<<< HEAD
+	你本地的修改
+	=======
+	从 gitee 拉下来的修改
+	>>>>>>> gitee/master
+
+
+(2)编辑文件，决定最终内容。可以：
+
+	只保留本地版本（<<<<<<< 到 ======= 之间的内容）
+	只保留远程版本（======= 到 >>>>>>> 之间的内容）
+	手动合并两者，或重写这一段
+
+编辑完成后，删掉所有 <<<<<<<、=======、>>>>>>> 标记行。
+
+(3)标记冲突已解决：
+$ git add changeLog.txt
+
+(4)完成合并提交：
+$ git commit
+或者用 git merge --continue，效果一样。
+
+
+
+(5)如果不想合并了
+想回到 git pull 之前的状态，执行：
+$ git merge --abort
+注意：如果合并前工作区已有未提交的改动，这个命令不保证完全恢复原状。
+
+
+
+3.补充说明
+changeLog.txt 这类文件容易冲突，是因为它通常总是在文件顶部追加新内容，两边同时修改顶部时 Git 就无法自动判断顺序。如果这种冲突反复出现，可以考虑配置专门的合并驱动（如 git-merge-changelog）来减少手工处理。
+
+
+
+
+========================================
+代码推送到 on github | 2026.12
+----------------------------------------
+1.
+
+Key is too short. GitHub recommends using ssh-keygen to generate a RSA key of at least 3072 bits.
+
+(1)J3
+$ ssh-keygen -t rsa -b 3072 -C "jimmymall@163.com"
+输入名字:  /home/wangjl/.ssh/2026_id_rsa
+密码: 空 | 至少5位
+
+
+$ ls -lth
+total 22K
+-rw-------. 1 wangjl jinlab 2.5K Dec 23 21:30 2026_id_rsa
+-rw-r--r--. 1 wangjl jinlab  571 Dec 23 21:30 2026_id_rsa.pub
+
+=> 都从j3下载到win NB本地，方便复用。
+
+$ cat 2026_id_rsa.pub
+ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAABgQDTU2HJiAiTv62540mE+r/ICG9A+yQ2Xsipgu6Ytapj+z2PjL6c+nO1r4F74SczeG4/xcIkbnL7qWkJAejjsvGgGTAhfoxOLKY7wuYxh7uo581HiFPPMcro8wUAS3Yp4k8Y+Qx/VuHWdUpuD7kJPiiU/3/SDCE9mmW0Z6I8pBut+PlLPJi0XseinaXnYqw6szcac7YjuLzIEiDpBNi4eb/s+ac4OS3R3LZbYuMIVD10tj6aVkcXyLKHkQZmcFCnaQ2fwZ5X06kbG4VGgQ9hAp9udngAY6esJg1CIi9rzuVAl86MNlDjT+PDvi4qG6kNvm/6FyqfDC9aD09NJ/DPByW2VLzruLuIxab8lqrK9NjfK0rSJgP+bJitWAO3d6j65Kz/GZOsK3SFMwZSpl8kIUcsHWCaN2x/NQrwwWwdcjJ6J4qdEvwZb+9JJpl6XCFFb29UH6z1wrw+865Ej3YLyRtTHrUwibYXyWGPRwSrlqbD7uXq6nuYlmqlS6Cedmc/Yg8= jimmymall@163.com
+
+
+(2)公钥放到 github 上
+https://github.com/settings/keys
+
+
+(3)编辑 ~/.ssh/config（不存在则新建）：
+$ vim ~/.ssh/config
+Host github.com
+  HostName ssh.github.com
+  Port 443
+  User git
+  IdentityFile ~/.ssh/2026_id_rsa
+  IdentitiesOnly yes
+
+
+
+我的该文件已经存在:
+Host eve
+    HostName github.com
+    PreferredAuthentications publickey
+    IdentityFile ~/.ssh/eve_id_rsa
+
+Host *
+    ServerAliveInterval 60
+    ServerAliveCountMax 5
+    ForwardX11 yes
+    ForwardX11Trusted yes
+
+要把新加的放到最前，因为是按照从上到下匹配的。
+	那么另一个eve key是不是就无效了？
+
+修改后确认权限：
+chmod 600 ~/.ssh/config
+chmod 600 ~/.ssh/2026_id_rsa
+
+
+测试
+$ ssh -T git@github.com
+Hi WangJL2021! You've successfully authenticated, but GitHub does not provide shell access.
+
+
+(4)再次推送代码
+
+$ git push -u origin master
+它经验要授权vscode访问github?不同意
+	又自动尝试第二种方式，本地方式
+		复制地址：http://127.0.0.1:58408/signin?nonce=1P69dW2y0eH+WrBlvyqDSQ==
+		改端口位 vscode 转发面板的端口号 58407，然后到另一个登陆github的隐身窗口，授权后，可以继续push了。
+
+https://github.com/WangJL2021/scPolyA-seq2
+
+
+
+第一次可以了。
+
+第二次又不行了，报错:
+$ git push origin master
+fatal: unable to access 'https://github.com/WangJL2021/scPolyA-seq2.git/': Empty reply from server
+
+1) AI建议设置：
+$ git config --global http.version HTTP/1.1
+$ git push origin master
+
+
+2)如果还不成功，直接使用IP地址:
+
+# i 扫描候选 IP 的 443 端口
+$ for ip in 140.82.112.3 140.82.112.4 140.82.113.3 140.82.114.3 140.82.121.3 20.205.243.166; do
+  timeout 3 bash -c "echo > /dev/tcp/$ip/443" 2>/dev/null && echo "✅ $ip" || echo "❌ $ip"
+done
+
+假设 140.82.112.3 显示可达，直接用它 push：
+$ git -c "http.curloptResolve=github.com:443:140.82.112.3" push origin master
+
+
+
+3)切换git协议
+##git remote set-url origin2 git@github.com:WangJL2021/scPolyA-seq2.git
+$ git remote add origin2 git@github.com:WangJL2021/scPolyA-seq2.git
+$ git push origin2 master
+
+OK了
+
+
+$ git remote -v
+origin  https://github.com/WangJL2021/scPolyA-seq2.git (fetch)
+origin  https://github.com/WangJL2021/scPolyA-seq2.git (push)
+origin2 git@github.com:WangJL2021/scPolyA-seq2.git (fetch)
+origin2 git@github.com:WangJL2021/scPolyA-seq2.git (push)
+
+偶联: -u 参数啥意思？
+$ git push -u origin2 master
+branch 'master' set up to track 'origin2/master'.
+Everything up-to-date
+以后就只需要:
+
+
+
+========================================
+----------------------------------------
+
+
+
+
+========================================
+----------------------------------------
+
+
+========================================
+----------------------------------------
+
+
+
+========================================
+----------------------------------------
+
+
+
+========================================
+----------------------------------------
+
+
+
+

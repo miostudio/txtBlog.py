@@ -22,6 +22,7 @@
 		"data":
 		[
 			["nginx简介", "nginx001", "md"],
+			["git & github", "git_github", "txt"],
 			["docker笔记", "docker001", "markdown"],
 			["K8S", "k8s_note", "txt" ]
 		]

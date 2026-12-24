@@ -1,3 +1,107 @@
+代码笔记
+
+
+========================================
+2026 other paper 署名
+----------------------------------------
+1. Wu Yuexin Henan Cancer Hospital 2026
+(1)
+https://www.sciencedirect.com/science/article/abs/pii/S1385894726051612
+
+Targeting metabolic redox vulnerabilities via a multi-modal MOF nanoplatform for synergistic ROS-mediated cancer therapy
+
+Yuexin Wu a 1, Yongli Shen b 1, Yali Wang c 1, Wenjing Wang b, Chenchen Gao b, Yuxin He b, Huanyu Zhao b, Zhenxing Liu b, Xuan Meng b, Xueling Liu a
+
+a The Affiliated Cancer Hospital of Zhengzhou University & Henan Cancer Hospital, Zhengzhou, 450008, China
+b College of Biotechnology, Tianjin Key Laboratory of Industrial Microbiology, Tianjin University of Science & Technology, Tianjin, 300457, China
+c Department of Chemistry, College of Pharmacy, North China University of Science and Technology, Tangshan, China
+
+
+Highlights
+• Metabolic-redox vulnerabilities are exploited for synergistic ROS cancer therapy. | 代谢-氧化还原脆弱性被用于协同ROS癌症治疗。
+• SDT/CDT coupling induces mitochondrial dysfunction and ferroptosis. | SDT/CDT偶联诱导线粒体功能障碍和铁下垂。
+• 3-BrPA-mediated metabolic blockade drives redox collapse and energy depletion. | 3- brpa介导的代谢阻断驱动氧化还原崩溃和能量消耗。
+• Protective autophagy is converted into cytotoxic autophagy to amplify cell death. | 保护性自噬转化为细胞毒性自噬，放大细胞死亡。
+
+
+(2)Wu Yuexin Henan Cancer Hospital
+https://pubmed.ncbi.nlm.nih.gov/36484686/
+J Mol Cell Biol. 2023 Mar 29;14(10):mjac068. doi: 10.1093/jmcb/mjac068.
+Type IV collagen α5 chain promotes luminal breast cancer progression through c-Myc-driven glycolysis
+IV型胶原α5链通过c- myc驱动的糖酵解促进腔内乳腺癌进展
+
+Yuexin Wu 1 2 3, Xiangming Liu 1 2, Yue Zhu 1 2, Yuemei Qiao 1, Yuan Gao 1, Jianfeng Chen 1 4, Gaoxiang Ge 1 4
+
+Affiliations
+1 State Key Laboratory of Cell Biology, Shanghai Institute of Biochemistry and Cell Biology, Center for Excellence in Molecular Cell Science, Chinese Academy of Sciences, Shanghai 200031, China.
+2 University of Chinese Academy of Sciences, Beijing 100049, China.
+3 Affiliated Cancer Hospital of Zhengzhou University & Henan Cancer Hospital, Zhengzhou 450008, China.
+4 Key Laboratory of Systems Health Science of Zhejiang Province, School of Life Science, Hangzhou Institute for Advanced Study, University of Chinese Academy of Sciences, Hangzhou 310024, China.
+
+
+
+
+
+
+2.
+(1)Wang min Henan Cancer Hospital
+https://pubmed.ncbi.nlm.nih.gov/43099028/
+Nat Commun. 2026 Oct 28;17(1):12045. doi: 10.1038/s41467-026-78913-y.
+
+Serine supplementation reinvigorates anti-tumor immunity by counteracting tumor cell SLC1A4-induced T cell starvation
+补充丝氨酸可以通过对抗肿瘤细胞slc1a4诱导的T细胞饥饿来重新激活抗肿瘤免疫
+
+Stephane Koda # 1, Min Wang # 2, Yongqiang Chen # 3, Yaqi Liu # 1, Eva Maria Putz 4, Biping Deng 5, Simin Zheng 1, Xiaoman Ju 1, Xiaoran Deng 6, Kuiyang Zheng 1, Xin Li 7 8, Yang Zhao 9, Jing Hu 10, Juming Yan 11
+
+Affiliations
+1 Jiangsu Key Laboratory of Immunity and Metabolism, Jiangsu International Laboratory of Immunity and Metabolism, Department of Pathogenic Biology and Immunology, School of Basic Medicine and Life Sciences, Xuzhou Medical University, Xuzhou, Jiangsu, China.
+2 The Affiliated Cancer Hospital of Zhengzhou University & Henan Cancer Hospital, Zhengzhou, Henan, China.
+
+
+
+(2)不太像的一个
+https://pubmed.ncbi.nlm.nih.gov/42218147/
+Nat Commun. 2026 May 30;17(1):7004. doi: 10.1038/s41467-026-73871-x.
+
+Inference of upstream-mutation and metabolomic-signature causality identifies prognostic biomarkers and therapeutic targets in pancreatic cancer
+上游突变和代谢组学特征因果关系的推断确定胰腺癌的预后生物标志物和治疗靶点
+
+https://www.nature.com/articles/s41467-026-73871-x#peer-review
+
+9 Department of Clinical Laboratory, The Affiliated Cancer Hospital of
+Zhengzhou University & Henan Cancer Hospital, Zhengzhou, China. 
+
+
+
+
+
+
+3. 王庭杰
+wang tingjie Henan Cancer Hospital 2026
+
+5个都不是前3个作者，但是单位挺靠前的。
+
+https://pubmed.ncbi.nlm.nih.gov/41136182/
+
+Gut. 2026 Jun 9;75(7):1383-1396. doi: 10.1136/gutjnl-2025-335729.
+
+SIRT6 promotes intrahepatic cholangiocarcinoma development by reprogramming glutamine metabolism via enhanced GLUL
+
+
+
+
+
+
+
+
+
+========================================
+命令行转码: gbk to utf8
+----------------------------------------
+最省事：把中文 txt 转成 UTF-8（iconv -f GBK -t UTF-8 中文.txt > 中文_utf8.txt），或记事本"另存为"选 UTF-8。
+
+
+
 
 
 ========================================
@@ -83,12 +187,240 @@ git rm -r --cached . 把索引清空但不删本地文件，再 git add 指定�
 
 
 ========================================
+miRNA 结合位点在指定区域的数量: stop to proximal, stop to distal;
 ----------------------------------------
+问题: Tandem APA 是否通过改变 3′UTR 的长度，改变 miRNA 潜在结合位点的数量和密度，从而影响基因的转录后调控？
+
+
+我有一个APA分析出来的tandem APA基因集合(约1000个基因)，这些基因特点是都有2个polyA位点，且要么位于同一个3UTR极其延长线上，要么位于同一个exon上。我想判断stop coden到这两个pA位点各有几个miRNA结合位点？想分别统计共有区域common region(stop to proximal pA)和特有区域alternative region(proxiaml pA to distal pA)各有多少个miRNA结合位点？标准化各自的长度后，各有多少个miRNA位点 per kb?
+如果中间有内含子，要去掉，因为miRNA结合位点是针对mRNA的。
+
+现在遇到一些问题：
+1.对于gtf提供的多个转录本，该选择哪个转录本？
+2.怎么获取这些基因上的miRNA结合位点？
+3.怎么统计这些区域(common vs alternative)的miRNA结合位点？
+4.怎么统计这些区域的去掉intron后的长度？
+然后就可以获取一个矩阵，行是基因名，列是在 common region，alter region，stop to p pA, stop to d pA  的miRNA位点个数、碱基长度(去掉intron后)、标准化后的个数 per kb。
+我就可以画图比较了。
+
+请帮我想办法统计，并得到矩阵。
+
+
+
+1.四个区域的定义：
+  区域      	    定义
+Common          	//Stop codon → proximal pA
+Alternative     	 //proximal pA → distal pA
+Short transcript	//Stop codon → proximal pA
+Long transcript 	 //Stop codon → distal pA
+
+实际上:
+	short = common;
+	long = common + alternative;
+
+(2)3个点定义:
+	+链条: ==>stop -> p pA -> d pA;
+	-链条:    d pA <- p pA <- stop <==
+
+(3)另外，需要明确统计单位：
+- Binding-site count：一个独立的结合位置计为一个 site。
+- miRNA-site pair count：一个位置如果能够被多个 miRNA 预测结合，则分别计数。
+建
+议主分析使用第二种，即 miRNA-site pairs，因为它更接近潜在 miRNA 调控关系的数量；同时额外报告去重后的物理位置数量，避免同一位置被不同 miRNA 重复命中导致解释偏差。
+
+
+
+
+2.生信工具
+https://blog.csdn.net/weixin_28487433/article/details/158676897
+
+(1) miRanda：经典序列互补与自由能平衡
+# 基础命令格式
+miranda miRNA.fa mRNA.fa -out raw_result.txt
+ 
+# 推荐带关键参数的实战命令
+miranda miRNA.fa mRNA.fa \
+  -sc 150 \          # 提高打分阈值，过滤弱匹配
+  -en -20 \          # 设置能量阈值，-20 kcal/mol比默认更严格
+  -strict \          # 启用严格种子区配对（第2-8位碱基完美配对）
+  -out miranda_raw.out
+
+(2)TargetScan：进化保守性与种子匹配的权威
+极度依赖物种间的序列保守性。
+
+perl targetscan_50.pl miRNA.fa mRNA.fa targetscan_results.txt
+领2年VIP
+bash
+TargetScan的输出表格通常比较规整，包含靶位点的保守性上下文分数、位置等信息。它的结果集通常比miRanda小，因为保守性过滤非常严格。这意味着，从TargetScan得到的结果假阳性率较低，但灵敏度也相应下降，尤其对于物种特异性或新近进化的miRNA-靶标互作可能不敏感。
+
+
+==> 说明需要输入序列
+
+
+(3)路线 A：用预测数据库的现成结果（推荐，省时）
+
+TargetScan、miRDB、DIANA-microT 等数据库已经对全转录组做了 miRNA 靶标预测。你可以：
+
+从 TargetScan 下载人类（或小鼠）的 Predicted_Targets_Context_Scores 文件，里面包含 miRNA、基因、转录本、结合位点坐标（通常以 3’UTR 坐标或转录本坐标给出）。
+
+筛选你的 ~1000 个基因，保留落在你定义的 common 或 alternative 区域内的位点。
+
+注意：TargetScan 的坐标体系通常基于特定转录本（如 RefSeq 或 Ensembl 转录本），你需要确认它使用的转录本版本与你选的代表性转录本一致，或者通过序列比对将位点映射到你的坐标上。
+
+
+
+
+
+
+3.准备序列
+(1)获取转录本
+
+操作上：从 GTF 中提取每个基因的候选转录本，按上述优先级排序，取第一个。你需要的是该转录本的 exon 坐标和 CDS 坐标（用于定位 stop codon）。
+
+从上到下，判断哪个符合顺序
+
+
+
+
+
+
+
+
 
 
 
 ========================================
+liftOver from hg19 to hg38
 ----------------------------------------
+https://www.targetscan.org/cgi-bin/targetscan/data_download.vert80.cgi
+
+Genome coordinates of Predicted Conserved Targets (default predictions) - (1.93 MB)
+	https://www.targetscan.org/vert_80/vert_80_data_download/Predicted_Target_Locations.default_predictions.hg19.bed.zip
+	Description: Genome (hg19) locations of human predicted (conserved) targets of conserved miRNA families
+	Fields: BED format fields, where score = context++ score percentile
+	# of Rows: 122,699
+
+
+1. to bed 6 lines;
+
+$ cd /data/wangjl/scPolyA-seq2/chenxi/PBMC/miRNA/
+$ cat Predicted_Target_Locations.default_predictions.hg19.bed | awk '{print $1"\t"$2"\t"$3"\t"$4"\t"$5"\t"$6}' > Predicted_Target_Locations.default_predictions-6cols.hg19.bed
+
+2. lift over to hg38
+(1)install:
+    $ cd ~/bin/
+    $ wget http://hgdownload.cse.ucsc.edu/admin/exe/linux.x86_64/liftOver
+    $ wget http://hgdownload.cse.ucsc.edu/goldenpath/hg19/liftOver/hg19ToHg38.over.chain.gz
+$ liftOver --version
+liftOver: /lib64/libm.so.6: version `GLIBC_2.29' not found (required by liftOver)
+
+(2)use in docker
+示例:
+docker run --rm -v $(pwd):/data ubuntu:20.04 \
+  bash -c "apt-get update && apt-get install -y wget && \
+  wget -q http://hgdownload.soe.ucsc.edu/admin/exe/linux.x86_64/liftOver -O /data/liftOver && \
+  chmod +x /data/liftOver && /data/liftOver --version"
+
+$ id
+uid=5662(wangjl) gid=1210(jinlab) groups=1210(jinlab),980(docker) context=unconfined_u:unconfined_r:unconfined_t:s0-s0:c0.c1023
+
+$ cd /data/wangjl/scPolyA-seq2/chenxi/PBMC/miRNA
+$ docker run -it -v $(pwd):/data -v /home/wangjl/bin:/home/wangjl/bin ubuntu:latest bash
+
+新建组
+# groupadd -g 1210 dockerGroup
+内部新建用户
+# useradd -s /bin/bash -d /home/wangjl2  -m wangjl2 -u 5662 -g 1210
+# passwd wangjl2 # 16
+# su wangjl2
+
+$ pwd
+/home/wangjl/bin
+wangjl2@1d04d618ed6d:/home/wangjl/bin$ ./liftOver --version
+--version is not a valid option
+
+
+运行:
+./liftOver input.bed hg18ToHg19.over.chain.gz output.bed unlifted.bed
+
+$ cd /data/
+$ /home/wangjl/bin/liftOver Predicted_Target_Locations.default_predictions-6cols.hg19.bed /home/wangjl/bin/hg19ToHg38.over.chain.gz Predicted_Target_Locations.default_predictions-6cols.hg38.bed Predicted_Target_Locations.default_predictions-6cols.hg19.unlifted.bed
+
+
+检查:
+$ wc *bed
+  126699   760194  6146409 Predicted_Target_Locations.default_predictions-6cols.hg19.bed
+       2       10       74 Predicted_Target_Locations.default_predictions-6cols.hg19.unlifted.bed
+  126698   760188  6145442 Predicted_Target_Locations.default_predictions-6cols.hg38.bed
+  126699  1520388 10450483 Predicted_Target_Locations.default_predictions.hg19.bed
+  380098  3040780 22742408 total
+#
+
+$ cat Predicted_Target_Locations.default_predictions-6cols.hg38.bed | head
+chr1    965219  965226  KLHL17:miR-299-3p       86      +
+chr1    965225  965232  KLHL17:miR-124-3p.1     88      +
+chr1    965225  965233  KLHL17:miR-124-3p.2/506-3p      96      +
+chr1    965553  965561  KLHL17:miR-19-3p        91      +
+chr1    965674  965681  KLHL17:miR-137  84      +
+chr1    975216  975223  C1orf170:miR-325-3p     65      -
+chr1    976040  976047  C1orf170:miR-1197       52      -
+chr1    1055054 1055061 AGRN:miR-31-5p  91      +
+chr1    1055449 1055456 AGRN:miR-144-3p 59      +
+chr1    1055451 1055458 AGRN:miR-128-3p 77      +
+
+按基因匹配:
+[wangjl@jinlab-svr3 miRNA]$ cat Predicted_Target_Locations.default_predictions-6cols.hg38.bed | grep -in 'CCNT1'
+27504:chr12     48688477        48688485        CCNT1:miR-325-3p        56      -
+27505:chr12     48688508        48688515        CCNT1:miR-494-3p        69      -
+27506:chr12     48688597        48688604        CCNT1:miR-129-3p        96      -
+27507:chr12     48688626        48688634        CCNT1:miR-382-3p        79      -
+27508:chr12     48688828        48688836        CCNT1:miR-9-5p  87      -
+27509:chr12     48688830        48688837        CCNT1:miR-133a-3p.2/133b        72      -
+27510:chr12     48689066        48689073        CCNT1:miR-149-5p        37      -
+27511:chr12     48689066        48689073        CCNT1:miR-3064-5p       68      -
+27512:chr12     48689092        48689099        CCNT1:miR-324-5p        70      -
+27513:chr12     48689553        48689560        CCNT1:miR-448   23      -
+27514:chr12     48689553        48689561        CCNT1:miR-153-3p        82      -
+27515:chr12     48689572        48689580        CCNT1:miR-150-5p        97      -
+27516:chr12     48690183        48690191        CCNT1:miR-140-3p.1      94      -
+27517:chr12     48690703        48690711        CCNT1:miR-483-3p.2      77      -
+27518:chr12     48691563        48691571        CCNT1:miR-483-3p.2      95      -
+27519:chr12     48692082        48692089        CCNT1:miR-670-3p        28      -
+27520:chr12     48692293        48692301        CCNT1:miR-411-5p.1      87      -
+27521:chr12     48692528        48692535        CCNT1:miR-329-3p/362-3p 49      -
+27522:chr12     48692561        48692568        CCNT1:miR-410-3p        55      -
+27523:chr12     48692712        48692720        CCNT1:miR-31-5p 90      -
+27524:chr12     48692792        48692799        CCNT1:miR-205-5p        50      -
+27525:chr12     48692795        48692802        CCNT1:miR-27-3p 76      -
+27526:chr12     48692803        48692811        CCNT1:miR-505-3p.2      80      -
+
+--> 考虑载入IGV中查看。
+
+
+
+
+
+找到在同一个 3UTR+EXT 的基因集，然后算:
+- 从3UTR开头，到 p pA;
+- 从3UTR开头，到 d pA;
+
+计算长度，计算 miRNA的个数。
+
+
+http://j3.biomooc.com:8085/notebooks/c07E_tandem_exonSwitch_define.ipynb
+
+
+
+
+3.
+
+
+
+
+
+
+
+
 
 
 
