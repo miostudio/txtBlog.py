@@ -37,7 +37,237 @@ https://www.ebi.ac.uk/ipd/imgt/hla/alleles/
 
 
 ========================================
+获取某个SNV位点的测序深度、正负链碱基个数
 ----------------------------------------
+1.问题: 怎么从bam获取信息 
+location: TP53 c.G592T, chr17:7578257
+	因为是-链上的基因，实际看IGV是C>A
+尝试获取其reads读数，区分正负链 on IGV: total: 11530, A727(6%, 301+, 426-)
+
+
+
+2.示例
+
+(1)测试文件 sample: MRD1946
+取子集后的bam文件:
+$ samtools view -b MRD1946_rawlib.bam chr17 > MRD1946_chr17.bam
+-rw-r--r-- 1 wangjl ionadmin  86M Dec 28 19:01 MRD1946_chr17.bam
+
+sort 后: MRD1946_chr17.sorted.bam 及 index 索引文件 .bai。
+
+@j3$ pwd
+/home/wangjl/soft/scIGV/bam/SNV
+
+(2)总深度
+$ samtools depth -r "chr17:7578257-7578257" MRD1946_chr17.bam
+chr17   7578257 11530
+参数解释:
+	-r：指定区域。输出格式通常为：染色体名、位置、深度值。
+	可以列举多个bam，该命令会生成每个样本的深度。
+
+
+(3A)+链深度
+正链 reads 的标志是 flag 中 不包含 16（0x10）。需要排除未比对上的 reads（flag 4）。
+$ samtools view -c -F 4 -F 16 MRD1946_chr17.bam "chr17:7578257-7578257"
+5292
+参数解释:
+	-c：计数。
+	-F 4：排除未比对上的 reads。
+	-F 16：排除反向链 reads（即只保留正链）。
+	最后指定具体的基因组位置。
+
+(3B)统计负链 Reads 数
+负链 reads 的标志是 flag 中 包含 16。
+
+$ samtools view -c -F 4 -f 16 MRD1946_chr17.bam "chr17:7578257-7578257"
+6246
+参数解释:
+	-f 16：只保留反向链 reads。
+
+不符合我的想法：这是+-链各自的总深度，我希望是某个碱基的深度。
+
+
+
+
+
+(4)samtools mpileup 命令行（快速查看）
+看输出的第五列
+$ ref_fa=/home/wangjl/soft/scIGV/ref/hg19/hg19.fasta
+$ samtools mpileup -f $ref_fa -r chr17:7578257-7578257 -Q 20 -q 20 MRD1946_chr17.bam
+
+输出中第 5 列（Read bases）的编码规则如下：
+	正链：大写字母。. 表示与参考一致，A/C/G/T 表示突变。
+	负链：小写字母。, 表示与参考一致，a/c/g/t 表示突变。
+
+	对于 chr17:7578257（参考碱基为 C），你需要在 pileup 字符串中分别计数：
+		正链突变（A）：大写 A 的个数。
+		负链突变（A）：小写 a 的个数。
+
+	总深度：第 4 列数值。
+
+输出太多了...
+其余列删除了，第五列也只保留少量作示意。
+
+$ samtools mpileup -f $ref_fa -r chr17:7578257-7578257 -Q 20 -q 20 MRD1946_chr17.bam
+[mpileup] 1 samples in 1 input files
+chr17   7578257 C       7682    .....A......,a,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,...........A.....AA...AA...........A.......A,,a,,a,,,,a,a,,.A...........................A...A.....A.....A...........................................................................A...A..........A........................A...........A.......A............................A..........A.....................A...................................................A....A.,,,,,,,,,,,,a,a,,,,,,,,,,,,,,,,,,,,,,,,a,,,,,,,,,,,,a,,,,,,,,,,,,,,,,,,,,,,,,a,,a,,,,,a,,,,,,a,,,,,,,,,,,,,,,,,,,a,,a,,,,a,,,,,,,,,a,,,,a,,,,,,,,a,,a,a,,,,,,a,,,,,,,,,,,,,,a,,,,,,,,,,,,a,,,,aa,,,,,,,,,,,,a,,,,,,,,,,,,,,,,,,,,,,,a,,,a,,,,,,,,,,,,,,,,,,,,,,,,,,a,,aa,,,,,,,,,,,,,,,,a,,,a,,a,,a,,,,,,,,,,,,a,,,,a,,,,a,a,,,,a,,,,,,,,,,,,,a,,,,,,,,,,,,,,,,,,,,,,,,,a,,,,,,,a,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,a,,,,a,,,,,,,,,,,,,,,,,,,,,,,,,,,,a,,,,,,,,,,,,,,,,,,,,a,,,,,,,,,,,,,,,,,,,,,a,,,,,,,,,,,,,,,,,,,,,a,,,,,,,,,,,,,,,,,a,,,,a,,a,,,,,,,,,,,,,,,,,,,a,,,,aa,,a,,,t,,,,,,,,,,,,,,,,,,,,,,,,,a,,,,,,,,,,aa,,,,,,,,,,,,a,,..,,.,,.,.,,.,,,,,,.,.,,,.,,,,,,,,,,,.,,,,,,.,,,,,,,,,,,,,,,,.,,,,,,,,,,,, 
+
+
+
+
+
+
+
+(5)pysam Python 脚本：更适合作为web工具
+import pysam
+from collections import Counter
+
+def count_strand_alleles(bam_path, chrom, pos, ref_base, alt_base, min_bq=20):
+    """
+    统计指定位点的正负链等位基因计数。
+    pos: 1-based 坐标
+    """
+    counts = Counter()
+    with pysam.AlignmentFile(bam_path, "rb") as bam:
+        for col in bam.pileup(chrom, pos-1, pos, truncate=True, min_base_quality=min_bq):
+            if col.pos != pos-1:  # pysam 使用 0-based
+                continue
+            for pr in col.pileups:
+                if pr.is_del or pr.is_refskip:
+                    continue
+                qpos = pr.query_position
+                base = pr.alignment.query_sequence[qpos].upper()
+                is_rev = pr.alignment.is_reverse
+                if base == alt_base:
+                    counts["alt_rev" if is_rev else "alt_fwd"] += 1
+                elif base == ref_base:
+                    counts["ref_rev" if is_rev else "ref_fwd"] += 1
+    total = sum(counts.values())
+    return {
+        "depth": total,
+        "alt_fwd": counts["alt_fwd"],
+        "alt_rev": counts["alt_rev"],
+        "alt_freq": (counts["alt_fwd"] + counts["alt_rev"]) / total * 100 if total else 0
+    }
+
+
+result = count_strand_alleles("/home/wangjl/soft/scIGV/bam/SNV/MRD1946_chr17.bam", "chr17", 7578257, "C", "A")
+print(result)
+# {'depth': 7688, 'alt_fwd': 282, 'alt_rev': 220, 'alt_freq': 6.529656607700312}
+
+
+之前计划用 Python 做后端，这个思路完全正确。上述 pysam 函数可以直接被 Flask/FastAPI 路由调用，返回 JSON 供前端渲染表格。
+
+需要注意的坑：
+
+	1)坐标体系：pysam 的 pileup 使用 0-based 坐标，而用户输入的 chr17:7578257 通常是 1-based，代码中需做 pos-1 转换。
+
+	2)参考碱基确认：脚本中 ref_base 和 alt_base 不能直接从 c.G592T 推断，必须根据基因组坐标从参考 FASTA 中读取正链碱基，再结合转录本方向换算。对于 TP53（位于负链），c.592G>T 对应正链 C>A。
+
+	3)过滤参数：min_base_quality=20 是常用起点，但需根据你的测序数据质量调整。若 BAM 中重复标记不完善，还应在 pileup 时排除 DUP、SECONDARY 等 flag（samtools mpileup 可用 --ff UNMAP,SECONDARY,QCFAIL,DUP）。
+
+
+查看前后的碱基变化:
+>>> count_strand_alleles("/home/wangjl/soft/scIGV/bam/SNV/MRD1946_chr17.bam", "chr17", 7578256, "T", "C")
+{'depth': 6729, 'alt_fwd': 5, 'alt_rev': 2, 'alt_freq': 0.10402734433050972}
+
+>>> count_strand_alleles("/home/wangjl/soft/scIGV/bam/SNV/MRD1946_chr17.bam", "chr17", 7578258, "C", "A")
+{'depth': 6821, 'alt_fwd': 1, 'alt_rev': 0, 'alt_freq': 0.014660606949127693}
+
+需要知道碱基变成什么了，怪怪的。如果不知道突变成什么了呢？
+
+
+
+(6)想知道某个位点的4个碱基的个数及频率，按正负链分开统计
+
+import pysam
+from collections import defaultdict
+
+def base_freq_at_position(bam_path, chrom, pos, min_bq=20):
+    counts = defaultdict(lambda: {"fwd": 0, "rev": 0})
+    total_depth = 0
+
+    with pysam.AlignmentFile(bam_path, "rb") as bam:
+        for col in bam.pileup(
+            chrom, pos - 1, pos,
+            truncate=True,
+            min_base_quality=min_bq,
+            stepper="all",
+            ignore_overlaps=False
+        ):
+            if col.pos != pos - 1:
+                continue
+            for pr in col.pileups:
+                aln = pr.alignment
+                if aln.is_unmapped or aln.is_secondary or aln.is_qcfail or aln.is_duplicate:
+                    continue
+                if pr.is_del or pr.is_refskip:
+                    continue
+                base = aln.query_sequence[pr.query_position].upper()
+                if base not in ("A", "C", "G", "T"):
+                    continue
+                strand = "rev" if aln.is_reverse else "fwd"
+                counts[base][strand] += 1
+                total_depth += 1
+
+    bases = []
+    for base in ("A", "C", "G", "T"):
+        fwd = counts[base]["fwd"]
+        rev = counts[base]["rev"]
+        cnt = fwd + rev
+        bases.append({
+            "base": base,
+            "count": cnt,
+            "freq": round(cnt / total_depth * 100, 2) if total_depth else 0.0,
+            "fwd_count": fwd,
+            "rev_count": rev,
+        })
+
+    return {"total_depth": total_depth, "bases": bases}
+
+
+# 调用
+result = base_freq_at_position("/home/wangjl/soft/scIGV/bam/SNV/MRD1946_chr17.bam", "chr17", 7578257)
+
+输出：
+>>> result
+{'total_depth': 7693, 'bases': [{'base': 'A', 'count': 502, 'freq': 6.53, 'fwd_count': 282, 'rev_count': 220}, {'base': 'C', 'count': 7186, 'freq': 93.41, 'fwd_count': 4635, 'rev_count': 2551}, {'base': 'G', 'count': 0, 'freq': 0.0, 'fwd_count': 0, 'rev_count': 0}, {'base': 'T', 'count': 5, 'freq': 0.06, 'fwd_count': 2, 'rev_count': 3}]}
+
+
+手动格式化后:
+{'total_depth': 7693, 
+'bases': [
+	{'base': 'A', 'count': 502, 'freq': 6.53, 'fwd_count': 282, 'rev_count': 220},
+	{'base': 'C', 'count': 7186, 'freq': 93.41, 'fwd_count': 4635, 'rev_count': 2551},
+	{'base': 'G', 'count': 0, 'freq': 0.0, 'fwd_count': 0, 'rev_count': 0},
+	{'base': 'T', 'count': 5, 'freq': 0.06, 'fwd_count': 2, 'rev_count': 3}
+]}
+
+
+按需获取:
+>>> result["total_depth"] # 直接显示一次
+7693
+# 遍历 result["bases"] 渲染 4 行表格
+
+
+几个实现要点
+1)stepper="all"：pysam 默认 stepper="nofilter" 会跳过部分 flag，这里显式用 "all" 再手动过滤 UNMAP/SECONDARY/QCFAIL/DUP，逻辑更透明、可控。
+
+2)min_base_quality=20：过滤低质量碱基，可按数据调整；若想统计原始频率可设为 0。
+
+3)ignore_overlaps=False：保留重叠 read 对（pair 两端覆盖同一位点）的计数；若担心双端重叠造成深度虚高，可设为 True。
+
+4)坐标转换：输入是 1-based，pileup 用 0-based，代码中已做 pos-1。
+
+5)每个碱基新增 count（正+负）和 freq（count / total_depth * 100）。
+频率仍以total_depth 为分母，四个碱基 freq 之和 ≈ 100%（忽略非 ACGT 碱基和过滤掉的部分）。
+
+6)网页集成：多 BAM 时循环调用该函数，外层再追加 sample 字段即可。
+
+
+ref:
+https://chat.deepseek.com/a/chat/s/f8ea30f7-3370-4633-9fa4-39c4519a81e0
+
 
 
 
