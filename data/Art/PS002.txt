@@ -1,0 +1,174 @@
+
+
+
+
+========================================
+投稿回复消息了 2026.12.31
+----------------------------------------
+1.顺带更新一下cover letter.  把 Dear Dr. Berenbaum, 改成 Dear Editor,
+
+
+2.图片不清晰
+December 31, 2026
+
+Title: "scPolyA-seq2 reveals opposing dynamics of tandem and exon-switch alternative polyadenylation during human CD4⁺ T cell activation"
+Tracking #: 2026-45792
+Authors: Wang et al.
+
+Dear Prof. Jin, 
+
+We encountered the issues below with your manuscript submission that need to be addressed before the manuscript can be forwarded to the Editorial Board.
+
+1. Figures 1 and 3 appear to be of rather low resolution and are difficult to read. For the benefit of our Editorial Board and any potential reviewers, we ask that you please upload a version of your manuscript file that has higher-quality figures embedded within.
+
+To view and remedy these issues, please click the link below, then select the link for this manuscript:
+Please view the manuscript: https://www.pnascentral.org/cgi-bin/main.plex?el=A1B4FOzt4A3JjCe4F3A9ftdJqi22StgbV5zPAX4ndIhQZ 
+
+Once all changes are made, you can send the manuscript back to us by clicking the Submit Manuscript button. Please be certain that you have made all necessary changes before clicking the Submit Manuscript button; you will not be able to make changes to your manuscript information after you click the link. 
+
+If you have any questions, please feel free to contact our office. 
+
+Sincerely,
+
+Aiswarya Satheesan
+PNAS Editorial Office
+
+
+
+========================================
+|-- 怎么导出带有高清图片的pdf: 1.生成高清图，2.插入word不自动压缩，3.导出pdf?
+----------------------------------------
+导儿的几个要点:
+- 提高视觉分辨率一种方法是把pdf 保存为高分辨率的图 （jpg或tiff -> 更推荐png），然后再插入word
+- 这个word文件总大小才2.7M. 如果高分辨率，6个图会有6M-10M大小
+- 如果word中插入图，还要上传figures pdf吗？不用了。manuscript里和图都上传会出现显示重复
+
+
+
+
+1.导出尽可能高像素的图片
+
+Adobe Acrobat Pro：导出 PDF 为图像时，点击“设置”齿轮，将分辨率下拉菜单选到 600 像素/英寸
+
+(2)Acrobat 的“另存为”或“导出”功能可以精确指定输出分辨率。
+用 Acrobat 9 Pro 打开 PDF。
+选择 文件 > 另存为，格式选 JPEG。
+点击 设置 按钮，进入转换选项。
+关键参数这样填：
+	分辨率：填 300 起步。如果文字很小或需要大幅放大看，填 600。注意：Acrobat 提示 2400 ppi 这类极高值只适合小页面（不超过约 173mm）。
+	灰度/彩色：选 最高 或质量最优的档位。Acrobat 的说明是“文件越小，影像品质越差”。
+	格式：选 基线（标准） 即可，兼容性最好。
+确定后保存。
+这样导出的 JPG，文字边缘的像素密度足够，放大后不会立刻发虚。
+
+
+
+
+
+(2)用 Illustrator CS5 导出：有问题，经常有很大的白边
+如果你更习惯在 Illustrator 里操作，路径是 文件 > 导出 > 导出为，格式选 JPEG。
+
+在 JPEG 选项面板里：
+
+分辨率：填 300 或 600。
+
+品质：拉到 最高（或 10/10）。
+
+消除锯齿：取消勾选。Adobe 官方说明指出，取消此选项有助于在栅格化线状图时“维持其硬边缘”。文字属于线条类内容，关掉它反而能让笔画边缘更锐利。
+
+
+如果有大片白边：
+	选中图稿 → 对象 > 画板 > 适合所选图稿 → 确认画板尺寸为整数 → 导出时勾选“使用画板”。
+
+
+
+
+
+
+(3) png 效果更佳: 500分辨率，文件更小
+
+JPEG 是有损压缩格式，文字边缘在高压缩比下容易产生毛刺或灰边。如果你对文字锐利度要求极高，PNG 是比 JPG 更合适的选择——无损压缩，文字边缘干净，且纯文字文档的 PNG 体积往往并不大。Acrobat 9 Pro 同样支持导出 PNG，参数逻辑类似，分辨率拉到 300–600 即可。
+
+- acrobat 9 pro 打开，菜单文件-另存为；
+- 底部保存类型选择 png，右侧点击设置，底部 分辨率 选择 472像素/厘米，确定；
+- 选择文件夹，保存。
+- 等待输出png文件，可能需要一分钟左右。
+
+* 同样的清晰度，Fig2 比jpg还大？使用小的那个。
+
+
+
+
+
+
+2.Word 可能二次压缩：Word 默认会压缩图片，需在"文件→选项→高级→图像大小和质量"里勾选"不压缩文件中的图像"，否则高分辨率可能被降采样。
+
+
+
+
+3.ppt 怎么导出高清pdf？
+(1)用 VBA 脚本精确控制 ppt 导出高清图
+在 PowerPoint 中按 Alt + F11 打开 VBA 编辑器，按 Ctrl + G 打开立即窗口，粘贴以下代码（以导出第 1 页、宽度 2048 像素为例）：
+
+	ActivePresentation.Slides(1).Export "C:\temp\bigfile.png", "PNG", 2048
+
+把 Slides(1) 改成你要导出的页码，2048 改成想要的横向像素数。PPT 会自动按比例计算高度。这个方法适合只导出少数几页的情况。
+
+(2)插入word中，参考上述2：设置word不压缩
+
+(3)使用pdf打印机
+Adobe Acrobat 虚拟打印机（你已有 Acrobat 9 Pro）：质量最高，可自定义关闭所有图像压缩。
+
+在 Word 中按 Ctrl + P，打印机选 “Adobe PDF”，点击“属性”进入设置，在“图像”选项中把彩色、灰度、单色图像的压缩全部关闭，缩减像素采样设为“不缩减”。代价是文件会非常大（测试中一个扇形图从 300KB 暴增到 70MB+）。
+
+
+
+
+
+
+========================================
+----------------------------------------
+
+
+========================================
+----------------------------------------
+
+
+========================================
+----------------------------------------
+
+
+========================================
+----------------------------------------
+
+
+
+
+========================================
+----------------------------------------
+
+
+========================================
+----------------------------------------
+
+
+
+
+========================================
+----------------------------------------
+
+
+========================================
+----------------------------------------
+
+
+========================================
+----------------------------------------
+
+
+========================================
+----------------------------------------
+
+
+
+
